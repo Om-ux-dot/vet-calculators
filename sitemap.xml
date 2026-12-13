@@ -98,4 +98,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/contact.html"/>
   </url>
+  <url>
+    <loc>https://example.com/feed.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/feed.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/feed.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/feed.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/feed.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/feed.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/feed.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/feed.html"/>
+  </url>
 </urlset>
