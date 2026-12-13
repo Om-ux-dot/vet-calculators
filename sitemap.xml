@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace example.com with the real domain after purchase. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/"/>
+  </url>
+  <url>
+    <loc>https://example.com/gestation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/gestation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/gestation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/gestation.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/gestation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/gestation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/gestation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/gestation.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/dosage.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/dosage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/dosage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/dosage.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/dosage.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/dosage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/dosage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/dosage.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/incubation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/incubation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/incubation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/incubation.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/incubation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/incubation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/incubation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/incubation.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/age.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/age.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/age.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/age.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/age.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/age.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://example.com/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/contact.html"/>
+  </url>
+</urlset>
