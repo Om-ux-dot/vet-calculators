@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة حمل الماشية — موعد ولادة البقرة والجاموسة والنعجة والمعزة | حاسبات بيطرية</title>
+<meta name="description" content="حاسبة حمل مجانية للماشية والحيوانات: احسب موعد الولادة المتوقع للبقرة والجاموسة والنعجة والمعزة والفرسة والناقة والكلبة والقطة والأرنبة من تاريخ التلقيح، مع مراحل الحمل ومحطات مهمة وحفظ حيواناتك.">
+<link rel="alternate" hreflang="ar" href="https://example.com/gestation.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/gestation.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/gestation.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐄 حاسبات بيطرية<span class="sub">Vet Calculators</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">حاسبة الحمل</a>
+      <a href="dosage.html">حاسبة الجرعات</a>
+      <a href="incubation.html">متتبع الفقاسة</a>
+      <a href="age.html">حاسبة العمر</a>
+      <a href="about.html">من نحن</a>
+      <a class="lang" href="en/gestation.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">حاسبة حمل الماشية والحيوانات</h1>
+  <p class="lead">أدخل تاريخ التلقيح ونوع الحيوان، وستحسب لك الأداة موعد الولادة المتوقع، وكم يومًا تبقّى، وفي أي مرحلة من الحمل أنت الآن، مع أهم المحطات التي تستحق المتابعة حتى يوم الولادة.</p>
+
+  <section class="card">
+    <h2>حساب موعد الولادة</h2>
+    <label for="species">نوع الحيوان</label>
+    <select id="species"></select>
+    <label for="animal-name">اسم أو رقم الحيوان (اختياري)</label>
+    <input id="animal-name" type="text" placeholder="مثال: البقرة سعيدة / رقم 12">
+    <label for="mating-date">تاريخ التلقيح</label>
+    <input id="mating-date" type="date">
+    <button class="primary" id="calc-btn" type="button">احسب تاريخ الولادة</button>
+
+    <div class="result" id="result">
+      <div class="due">
+        <div class="lbl">الولادة المتوقعة</div>
+        <div class="date" id="due-date">—</div>
+        <div class="count" id="due-count">—</div>
+      </div>
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="progress-txt" id="prog-txt"></div>
+      <div class="stage" id="stage"></div>
+      <div class="miles">
+        <h3>🗓️ محطات مهمة في الحمل</h3>
+        <div id="miles-list"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 حفظ الحيوان</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 نسخ النتيجة</button>
+      </div>
+      <p class="hint" id="range-hint"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🐾 حيواناتي المحفوظة</h2>
+    <div id="animal-list"></div>
+    <p class="hint">مرتبة حسب الأقرب للولادة. البيانات محفوظة على جهازك فقط، ولا تُرسل إلى أي خادم.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>كيف تعمل حاسبة الحمل؟</h2>
+    <p>الفكرة بسيطة: لكل نوع من الحيوانات مدة حمل متوسطة معروفة، فإذا عرفت تاريخ التلقيح أمكنك إضافة هذه المدة إليه لتحصل على موعد الولادة المتوقع. البقرة مثلًا تحمل في المتوسط 283 يومًا، والنعجة نحو 147 يومًا، بينما تحمل الناقة قرابة 390 يومًا، أي أكثر من سنة كاملة. الحاسبة تقوم بهذه العملية فورًا، ثم تخبرك كم يومًا مرّ منذ التلقيح وكم تبقّى على الولادة، وتعرض شريط تقدم يوضح موقعك الحالي من الحمل، سواء كنت في الثلث الأول أو الثاني أو الأخير.</p>
+    <p>الأهم من الرقم نفسه هو ما ستفعله به. معرفة الموعد مسبقًا تتيح لك تأكيد الحمل في الوقت المناسب، وتجفيف اللبن قبل الولادة بفترة كافية، ورفع مستوى التغذية في الأسابيع الأخيرة حين ينمو الجنين بسرعة، وتجهيز مكان ولادة نظيف وهادئ قبل الموعد لا بعده. لهذا تعرض الحاسبة أيضًا «محطات» مهمة لكل نوع، مثل موعد فحص تأكيد الحمل وموعد التجفيف وبداية فترة الإعداد للولادة، حتى لا تفوتك خطوة.</p>
+
+    <h2>مدة الحمل عند الأنواع المختلفة</h2>
+    <p>الجدول التالي يجمع متوسط مدة الحمل والمدى الطبيعي الشائع لكل نوع تدعمه الحاسبة. لاحظ أن «المدى» مهم بقدر المتوسط: فالولادة قبل الموعد المتوقع أو بعده بأيام قليلة أمر طبيعي غالبًا، ما دام الحيوان بصحة جيدة ولا تظهر عليه علامات مقلقة.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الحيوان</th><th>متوسط مدة الحمل (يوم)</th><th>المدى الطبيعي (يوم)</th></tr></thead>
+        <tbody>
+          <tr><td>🐄 بقرة</td><td>283</td><td>279–287</td></tr>
+          <tr><td>🐃 جاموسة</td><td>310</td><td>300–320</td></tr>
+          <tr><td>🐑 نعجة</td><td>147</td><td>144–152</td></tr>
+          <tr><td>🐐 معزة</td><td>150</td><td>145–155</td></tr>
+          <tr><td>🐎 فرسة</td><td>340</td><td>320–360</td></tr>
+          <tr><td>🫏 حمارة</td><td>365</td><td>360–370</td></tr>
+          <tr><td>🐪 ناقة</td><td>390</td><td>360–410</td></tr>
+          <tr><td>🐖 خنزيرة</td><td>114</td><td>112–116</td></tr>
+          <tr><td>🐕 كلبة</td><td>63</td><td>58–68</td></tr>
+          <tr><td>🐈 قطة</td><td>65</td><td>63–67</td></tr>
+          <tr><td>🐇 أرنبة</td><td>31</td><td>28–33</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>تختلف المدة أيضًا داخل النوع الواحد بحسب السلالة وعمر الأم وعدد الأجنة وحالتها الغذائية؛ فالحمل بتوأم عند الأغنام والماعز قد يقصّر المدة قليلًا، والذكور قد يولدون بعد الإناث بيوم أو يومين عند الأبقار. لذلك اعتبر الموعد الذي تعطيه الحاسبة «نافذة استعداد» لا يومًا مضمونًا بالساعة.</p>
+
+    <h2>نصائح عملية من التلقيح حتى الولادة</h2>
+    <ul>
+      <li><strong>سجّل تاريخ التلقيح فورًا:</strong> كل حساب لاحق يعتمد على دقة هذا التاريخ. إذا كان التلقيح طبيعيًا وترك الذكر مع الإناث فترة، فاحسب من أول يوم ومن آخر يوم لتحصل على نافذة موعد بدل يوم واحد.</li>
+      <li><strong>أكّد الحمل مبكرًا:</strong> الفحص بالسونار أو الجس في الموعد الذي تقترحه المحطات يوفّر عليك شهورًا من التغذية والانتظار على حيوان غير حامل، ويسمح بإعادة التلقيح في وقتها.</li>
+      <li><strong>التجفيف في وقته:</strong> عند الأبقار والجاموس الحلّاب، يُجفَّف اللبن قبل الولادة بنحو 60 يومًا عادة، حتى يرتاح الضرع ويستعد لموسم الحليب التالي وتتكوّن السرسوب (اللبأ) الجيدة للمولود.</li>
+      <li><strong>تغذية الأسابيع الأخيرة:</strong> أغلب نمو الجنين يحدث في الثلث الأخير، وعند الأغنام والماعز في آخر ستة أسابيع تحديدًا. ارفع الطاقة والبروتين تدريجيًا دون إفراط يسبّب سمنة تعسّر الولادة، مع ماء نظيف وأملاح معدنية دائمًا.</li>
+      <li><strong>علامات اقتراب الولادة:</strong> امتلاء الضرع ونزول اللبأ، ارتخاء أربطة الحوض وعضلات حول الذيل، القلق والعزلة عن القطيع، وخروج إفرازات مخاطية. عند ظهورها راقب الحيوان عن قرب وجهّز مكانًا نظيفًا جافًا مفروشًا بالقش.</li>
+      <li><strong>بعد الولادة مباشرة:</strong> تأكد أن المولود يتنفس ويرضع السرسوب في أول ساعات حياته، فهو مصدر المناعة الأساسي، وراقب نزول المشيمة عند الأم خلال ساعات.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <h3>هل موعد الولادة الذي تعطيه الحاسبة دقيق تمامًا؟</h3>
+      <p>لا، هو موعد متوقع مبني على متوسط مدة الحمل. الولادة قبل الموعد أو بعده بعدة أيام ضمن المدى الطبيعي في الجدول أمر شائع. إذا تجاوز التأخير المدى الطبيعي أو ظهرت علامات تعب أو إفرازات غير طبيعية، فاستشر الطبيب البيطري دون انتظار.</p>
+      <h3>لا أعرف تاريخ التلقيح بالضبط، ماذا أفعل؟</h3>
+      <p>استخدم أقرب تاريخ تقديري لديك، واعتبر النتيجة تقريبية أكثر. الطبيب البيطري يستطيع تقدير عمر الجنين بالسونار أو الجس، ومنه يُحسب الموعد المتوقع بدرجة أفضل، خصوصًا في النصف الأول من الحمل.</p>
+      <h3>هل تُحفظ بيانات حيواناتي على الإنترنت؟</h3>
+      <p>لا. قائمة «حيواناتي المحفوظة» تُخزَّن في متصفح جهازك فقط (localStorage)، فتبقى عندك حتى لو أغلقت الصفحة، ولا تصل إلينا أو إلى أي طرف آخر. حذف بيانات المتصفح سيحذفها.</p>
+      <h3>متى أبدأ تجهيز مكان الولادة؟</h3>
+      <p>قبل الموعد المتوقع بأسبوع على الأقل عند الماشية الكبيرة، وبأيام عند الأغنام والماعز والأرانب (صندوق العش عند الأرنبة قبل الولادة بثلاثة أيام تقريبًا). المحطات المعروضة في النتيجة تذكّرك بهذه المواعيد لكل نوع.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer">⚠️ التواريخ التي تعطيها هذه الحاسبة تقريبية، مبنية على متوسط مدة الحمل لكل نوع، وقد تختلف من حيوان لآخر. المتابعة البيطرية ضرورية لتأكيد الحمل ومتابعة صحة الأم والجنين، خصوصًا قرب الولادة أو عند أي علامة غير طبيعية.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+    <p>أدوات حسابية تعليمية للمربين وطلاب الطب البيطري — لا تغني عن استشارة الطبيب البيطري.</p>
+    <p>© 2026 حاسبات بيطرية</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+
+/* gestation = average days; range = typical min–max;
+   miles: {day: days after mating} or {before: days before due date} */
+const SPECIES = [
+  {id:"cow",     emoji:"🐄", name:"بقرة",   gestation:283, range:"279–287", miles:[
+    {day:35,  text:"تأكيد الحمل بالفحص البيطري (سونار أو جس)"},
+    {before:60, text:"تجفيف اللبن (Dry-off) لو بقرة حلابة"},
+    {before:21, text:"فترة الإعداد للولادة: تغذية ومتابعة أقرب"},
+    {before:7,  text:"مراقبة علامات قرب الولادة وتجهيز مكان نظيف"}]},
+  {id:"buffalo", emoji:"🐃", name:"جاموسة", gestation:310, range:"300–320", miles:[
+    {day:40,  text:"تأكيد الحمل بالفحص البيطري"},
+    {before:60, text:"تجفيف اللبن لو جاموسة حلابة"},
+    {before:21, text:"فترة الإعداد للولادة: تغذية ومتابعة أقرب"},
+    {before:7,  text:"مراقبة علامات قرب الولادة وتجهيز مكان نظيف"}]},
+  {id:"sheep",   emoji:"🐑", name:"نعجة",   gestation:147, range:"144–152", miles:[
+    {day:45,  text:"تأكيد الحمل بالسونار وتحديد عدد الأجنة"},
+    {before:45, text:"زيادة التغذية — أغلب نمو الجنين في آخر 6 أسابيع"},
+    {before:14, text:"قص الصوف حول الضرع وتجهيز مكان الولادة"},
+    {before:5,  text:"مراقبة يومية لعلامات الولادة"}]},
+  {id:"goat",    emoji:"🐐", name:"معزة",   gestation:150, range:"145–155", miles:[
+    {day:45,  text:"تأكيد الحمل بالسونار وتحديد عدد الأجنة"},
+    {before:45, text:"زيادة التغذية — أغلب نمو الجنين في آخر 6 أسابيع"},
+    {before:14, text:"تجهيز مكان ولادة نظيف وجاف"},
+    {before:5,  text:"مراقبة يومية لعلامات الولادة"}]},
+  {id:"horse",   emoji:"🐎", name:"فرسة",   gestation:340, range:"320–360", miles:[
+    {day:16,  text:"سونار مبكر — استبعاد الحمل بتوأم"},
+    {day:90,  text:"متابعة بيطرية دورية وتطعيمات حسب إرشاد الطبيب"},
+    {before:30, text:"زيادة التغذية تدريجيًا في الشهر الأخير"},
+    {before:14, text:"مراقبة علامات الولادة (امتلاء الضرع، ارتخاء العضلات)"}]},
+  {id:"donkey",  emoji:"🫏", name:"حمارة",  gestation:365, range:"360–370", miles:[
+    {day:30,  text:"تأكيد الحمل بالفحص البيطري"},
+    {before:30, text:"زيادة التغذية تدريجيًا في الشهر الأخير"},
+    {before:14, text:"مراقبة علامات قرب الولادة"}]},
+  {id:"camel",   emoji:"🐪", name:"ناقة",   gestation:390, range:"360–410", miles:[
+    {day:60,  text:"تأكيد الحمل بالفحص البيطري"},
+    {before:30, text:"تغذية ومتابعة أقرب في الشهر الأخير"},
+    {before:14, text:"مراقبة علامات قرب الولادة وتجهيز المكان"}]},
+  {id:"pig",     emoji:"🐖", name:"خنزيرة", gestation:114, range:"112–116", miles:[
+    {day:28,  text:"تأكيد الحمل بالسونار"},
+    {before:14, text:"زيادة التغذية في آخر أسبوعين"},
+    {before:5,  text:"نقلها لمكان الولادة وتجهيزه"}]},
+  {id:"dog",     emoji:"🐕", name:"كلبة",   gestation:63,  range:"58–68", miles:[
+    {day:28,  text:"سونار لتأكيد الحمل"},
+    {day:45,  text:"أشعة لتحديد عدد الأجنة (بعد اليوم 45)"},
+    {before:7,  text:"تجهيز صندوق الولادة وقياس الحرارة يوميًا"}]},
+  {id:"cat",     emoji:"🐈", name:"قطة",    gestation:65,  range:"63–67", miles:[
+    {day:28,  text:"سونار لتأكيد الحمل"},
+    {before:14, text:"زيادة التغذية وتجهيز مكان هادئ للولادة"},
+    {before:5,  text:"مراقبة علامات قرب الولادة"}]},
+  {id:"rabbit",  emoji:"🐇", name:"أرنبة",  gestation:31,  range:"28–33", miles:[
+    {day:13,  text:"جس البطن لتأكيد الحمل"},
+    {day:28,  text:"وضع صندوق العش (Nest box) مع قش نظيف"},
+    {before:2,  text:"هدوء تام ومراقبة من بعيد"}]}
+];
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let animals = store.get("lg_animals", []);
+let lastCalc = null;
+
+function parseDate(v){ const p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function isoOf(date){
+  const p = n => String(n).padStart(2, "0");
+  return date.getFullYear() + "-" + p(date.getMonth()+1) + "-" + p(date.getDate());
+}
+function fmt(date){
+  return date.toLocaleDateString("ar-EG", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function todayStart(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function speciesById(id){ return SPECIES.find(s => s.id === id); }
+
+function compute(species, mating){
+  const due = new Date(mating.getTime() + species.gestation * DAY);
+  const elapsed = Math.round((todayStart() - mating) / DAY);
+  const remaining = Math.round((due - todayStart()) / DAY);
+  return {due, elapsed, remaining};
+}
+function stageText(species, elapsed){
+  if (elapsed < 0) return "تاريخ التلقيح في المستقبل؟ راجع التاريخ المدخل.";
+  const p = elapsed / species.gestation;
+  if (p >= 1) return "تجاوزت الموعد المتوقع — تابع مع الطبيب البيطري.";
+  if (p < 1/3) return "الثلث الأول من الحمل";
+  if (p < 2/3) return "الثلث الثاني من الحمل";
+  return "الثلث الأخير — الاستعداد للولادة";
+}
+
+function renderResult(species, name, mating){
+  const r = compute(species, mating);
+  lastCalc = {speciesId: species.id, name: name, matingISO: isoOf(mating), due: r.due, remaining: r.remaining};
+  $("result").style.display = "block";
+  $("due-date").textContent = fmt(r.due);
+  $("due-count").textContent =
+    r.remaining > 1 ? "متبقي " + r.remaining + " يوم" :
+    r.remaining === 1 ? "متبقي يوم واحد — بكرة! 🎉" :
+    r.remaining === 0 ? "الولادة متوقعة اليوم! 🎉" :
+    "تأخرت " + Math.abs(r.remaining) + " يوم عن الموعد المتوقع";
+  const pct = Math.max(0, Math.min(100, (r.elapsed / species.gestation) * 100));
+  $("prog-bar").style.width = pct + "%";
+  $("prog-txt").textContent = "مرّ " + Math.max(0, r.elapsed) + " يوم من أصل " + species.gestation + " يوم (" + Math.round(pct) + "٪)";
+  $("stage").textContent = stageText(species, r.elapsed);
+  $("range-hint").textContent = "متوسط مدة حمل " + species.name + " حوالي " + species.gestation +
+    " يوم، والمدى الطبيعي غالبًا " + species.range + " يوم — فالموعد تقريبي.";
+
+  const list = $("miles-list");
+  list.innerHTML = "";
+  let nextMarked = false;
+  species.miles.forEach(m => {
+    const when = m.day !== undefined
+      ? new Date(mating.getTime() + m.day * DAY)
+      : new Date(r.due.getTime() - m.before * DAY);
+    const done = todayStart() >= when;
+    const div = document.createElement("div");
+    div.className = "mile" + (done ? " done" : (!nextMarked ? " next" : ""));
+    if (!done) nextMarked = true;
+    div.innerHTML = '<div class="dot">' + (done ? "✓" : "•") + '</div>' +
+      '<div><div></div><div class="when"></div></div>';
+    div.children[1].children[0].textContent = m.text;
+    div.querySelector(".when").textContent = fmt(when);
+    list.appendChild(div);
+  });
+}
+
+$("calc-btn").addEventListener("click", () => {
+  const species = speciesById($("species").value);
+  const v = $("mating-date").value;
+  if (!species || !v) { alert("من فضلك اختر نوع الحيوان وتاريخ التلقيح."); return; }
+  renderResult(species, $("animal-name").value.trim(), parseDate(v));
+});
+
+$("save-btn").addEventListener("click", () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  animals.push({
+    name: lastCalc.name || species.name,
+    speciesId: lastCalc.speciesId,
+    matingISO: lastCalc.matingISO
+  });
+  store.set("lg_animals", animals);
+  renderAnimals();
+  alert("تم حفظ " + (lastCalc.name || species.name) + " في «حيواناتي المحفوظة» ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  const text = species.emoji + " " + (lastCalc.name || species.name) +
+    "\nتاريخ التلقيح: " + fmt(parseDate(lastCalc.matingISO)) +
+    "\nالولادة المتوقعة: " + fmt(lastCalc.due) +
+    "\n" + (lastCalc.remaining >= 0
+      ? "متبقي " + lastCalc.remaining + " يوم"
+      : "تأخرت " + Math.abs(lastCalc.remaining) + " يوم عن الموعد المتوقع") +
+    "\n— حاسبات بيطرية 🐄";
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("تم نسخ النتيجة ✓ الصقها في واتساب أو أي مكان.");
+  } catch(e) {
+    prompt("انسخ النتيجة من هنا:", text);
+  }
+});
+
+function renderAnimals(){
+  const list = $("animal-list");
+  if (!animals.length) {
+    list.innerHTML = '<div class="empty">لا توجد حيوانات محفوظة بعد.<br>احسب موعد ولادة ثم اضغط «حفظ الحيوان» 👆</div>';
+    return;
+  }
+  const rows = animals.map((a, i) => {
+    const species = speciesById(a.speciesId);
+    const r = compute(species, parseDate(a.matingISO));
+    return {a: a, i: i, species: species, due: r.due, remaining: r.remaining};
+  }).filter(r => r.species).sort((x, y) => x.remaining - y.remaining);
+
+  list.innerHTML = "";
+  rows.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "animal";
+    const badgeCls = row.remaining < 0 ? "badge over" : row.remaining <= 14 ? "badge soon" : "badge";
+    const badgeTxt = row.remaining > 1 ? row.remaining + " يوم" :
+                     row.remaining === 1 ? "بكرة!" :
+                     row.remaining === 0 ? "اليوم! 🎉" :
+                     "تأخر " + Math.abs(row.remaining);
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="' + badgeCls + '"><small>متبقي</small>' + badgeTxt + '</div>' +
+      '<button class="del" type="button">حذف</button>';
+    div.querySelector(".name").textContent = row.species.emoji + " " + row.a.name;
+    div.querySelector(".meta").textContent =
+      "التلقيح: " + fmt(parseDate(row.a.matingISO)) + " · الولادة: " + fmt(row.due);
+    div.querySelector(".del").addEventListener("click", () => {
+      animals.splice(row.i, 1);
+      store.set("lg_animals", animals);
+      renderAnimals();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+SPECIES.forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.id;
+  o.textContent = s.emoji + " " + s.name + " — " + s.gestation + " يوم";
+  $("species").appendChild(o);
+});
+$("mating-date").value = isoOf(todayStart());
+renderAnimals();
+</script>
+</body>
+</html>
