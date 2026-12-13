@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Age Calculator — Dog, Cat, Horse &amp; Cow Years | Vet Calculators</title>
+<meta name="description" content="Free animal age calculator: convert dog, cat, horse and cow ages into approximate human-equivalent years and life stages, using real ageing curves instead of the ×7 myth.">
+<link rel="alternate" hreflang="ar" href="https://example.com/age.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/age.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/age.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐾 Vet Calculators<span class="sub">حاسبات بيطرية</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">Gestation Calculator</a>
+      <a href="dosage.html">Dosage Calculator</a>
+      <a href="incubation.html">Incubation Tracker</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="about.html">About</a>
+      <a class="lang" href="../age.html">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Animal Age Calculator</h1>
+  <p class="lead">How old is your animal in human terms? Convert dog, cat, horse and cow ages into approximate human-equivalent years and a life stage — no multiplying by seven.</p>
+
+  <section class="card">
+    <h2>Calculate an age</h2>
+    <label for="species">Species</label>
+    <select id="species">
+      <option value="dog">🐕 Dog</option>
+      <option value="cat">🐈 Cat</option>
+      <option value="horse">🐎 Horse</option>
+      <option value="cow">🐄 Cow</option>
+    </select>
+    <label for="dog-size">Dog size (dogs only — size changes how fast they age)</label>
+    <select id="dog-size">
+      <option value="small">Small (under ~10 kg)</option>
+      <option value="medium" selected>Medium (~10–25 kg)</option>
+      <option value="large">Large (over ~25 kg)</option>
+    </select>
+    <div class="row">
+      <div>
+        <label for="age-years">Age (years)</label>
+        <input id="age-years" type="number" inputmode="numeric" min="0" step="1" placeholder="5">
+      </div>
+      <div>
+        <label for="age-months">Plus months (0–11)</label>
+        <input id="age-months" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
+      </div>
+    </div>
+    <button class="primary" id="calc-btn" type="button">Calculate age</button>
+    <div class="result" id="result">
+      <div class="big" id="result-big">—</div>
+      <div class="sub" id="result-sub">—</div>
+      <div class="stage" id="result-stage"></div>
+      <div class="btn-row">
+        <button class="btn-copy" id="copy-btn" type="button">📋 Copy result</button>
+      </div>
+      <p class="hint">Human-equivalent ages are approximations for interest and care planning — individual animals age at different rates depending on breed, size, health and lifestyle.</p>
+    </div>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>Why “multiply by seven” is wrong</h2>
+    <p>Almost everyone has heard that one dog year equals seven human years. It is tidy, and wrong at both ends of life. A one-year-old dog is not like a seven-year-old child: most dogs are mature and able to reproduce by their first birthday — developmentally closer to a teenager of about fifteen. At the other end, a fifteen-year-old small dog, supposedly 105, is uncommon but far from miraculous.</p>
+    <p>The real pattern is a curve, not a straight line. Animals race through childhood in their first year or two, settle into a long, slow middle age, then age faster again as seniors. So modern conversions give the first year a big value, the second a smaller one, and each year after that a modest amount. Horses mature more slowly than dogs but live much longer; cattle mature fast and are often considered old at an age a horse would call middle-aged.</p>
+
+    <h2>How this calculator converts ages</h2>
+    <p>For dogs, the first year counts as about 15 human years and the second brings the total to roughly 24. After that, each additional year adds about 4 human years for a small dog, 5 for a medium dog and 6 for a large dog — big breeds genuinely age faster and live shorter lives than small ones. Cats use the same starting point, 15 then 24, and then add about 4 years per year. A horse is roughly 6.5 in human terms at one year old, about 13 at two, 18 at three and 20.5 at four, then ages by about 2.5 human years per year. Cattle are the roughest estimate of all: the first year is worth about 14 human years and each year after that roughly 4–5, which is why the cow figures should be treated as very approximate.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Animal age</th><th>Small dog</th><th>Medium dog</th><th>Large dog</th><th>Cat</th><th>Horse</th><th>Cow</th></tr></thead>
+        <tbody>
+          <tr><td>1 year</td><td>≈15</td><td>≈15</td><td>≈15</td><td>≈15</td><td>≈6.5</td><td>≈14</td></tr>
+          <tr><td>2 years</td><td>≈24</td><td>≈24</td><td>≈24</td><td>≈24</td><td>≈13</td><td>≈18–19</td></tr>
+          <tr><td>5 years</td><td>≈36</td><td>≈39</td><td>≈42</td><td>≈36</td><td>≈23</td><td>≈32</td></tr>
+          <tr><td>10 years</td><td>≈56</td><td>≈64</td><td>≈72</td><td>≈56</td><td>≈35.5</td><td>≈54–55</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Note the size effect: at ten years old, a small and a large dog are separated by about sixteen human-equivalent years — a giant breed can be a senior at six while a toy breed is barely middle-aged.</p>
+
+    <h2>Caring for each life stage</h2>
+    <p>The number matters less than the stage it points to. Young animals need vaccinations, parasite control, good nutrition for growth, and — for dogs and cats — early socialisation. Young adults are usually at their healthiest; keeping weight lean, teeth clean and exercise regular now decides how the senior years go.</p>
+    <p>Senior care is where the conversion earns its keep. Older dogs and cats benefit from twice-yearly veterinary checks, blood tests that catch kidney and thyroid problems early, softer bedding and ramps instead of jumps. Senior horses need dental checks, weight management and gentle work to keep joints moving; older cows need attention to feet, udder health and body condition. In every species, an animal “slowing down” deserves a check-up, not an assumption that it is just age.</p>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <h3>Is a cat year the same as a dog year?</h3>
+      <p>Close, but not identical. Both start at about 15 human years for year one and 24 by year two, but cats then age at roughly 4 human years per year regardless of size, while medium and large dogs age faster.</p>
+      <h3>Why do large dogs age faster than small dogs?</h3>
+      <p>Across the animal kingdom bigger species usually live longer, but within dogs the pattern flips: giant breeds grow extremely fast, carry more weight on their joints and organs, and have shorter lifespans.</p>
+      <h3>How old is the oldest dog or cat in human years?</h3>
+      <p>Exceptional cats and small dogs have passed 25 years — well beyond 110 by these curves. Treat that as fun; the curves describe typical ageing, not record-breakers.</p>
+      <h3>My horse is 20. Is that old?</h3>
+      <p>By this conversion, about 60 in human terms — a senior, but many horses stay rideable and healthy into their twenties with good dental care, weight control and regular gentle exercise. Age alone is not a diagnosis.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer"><strong>Disclaimer:</strong> Human-equivalent ages are approximations based on typical ageing patterns and vary with breed, size, health and lifestyle. Use them for interest and general care planning, and ask your veterinarian about your individual animal's health and life stage.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>Estimates for planning and education only — always confirm with your veterinarian.</p>
+    <p>© 2026 Vet Calculators</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let lastText = "";
+
+function dogHuman(years, size){
+  const rate = size === "small" ? 4 : size === "large" ? 6 : 5;
+  if (years <= 1) return 15 * years;
+  if (years <= 2) return 15 + 9 * (years - 1);
+  return 24 + rate * (years - 2);
+}
+function catHuman(years){
+  if (years <= 1) return 15 * years;
+  if (years <= 2) return 15 + 9 * (years - 1);
+  return 24 + 4 * (years - 2);
+}
+function horseHuman(years){
+  const points = [[0,0],[1,6.5],[2,13],[3,18],[4,20.5]];
+  if (years > 4) return 20.5 + 2.5 * (years - 4);
+  for (let i = 1; i < points.length; i++) {
+    if (years <= points[i][0]) {
+      const a = points[i-1], b = points[i];
+      return a[1] + (b[1] - a[1]) * (years - a[0]) / (b[0] - a[0]);
+    }
+  }
+  return 20.5;
+}
+function cowHuman(years){
+  if (years <= 1) return 14 * years;
+  return 14 + 4.5 * (years - 1);
+}
+
+function lifeStage(species, years, size){
+  if (species === "dog") {
+    const senior = size === "small" ? 10 : size === "large" ? 6 : 8;
+    if (years < 1) return "Puppy";
+    if (years < 2) return "Young adult";
+    if (years < senior) return "Adult";
+    if (years < senior + 3) return "Senior";
+    return "Geriatric — extra care and regular vet checks";
+  }
+  if (species === "cat") {
+    if (years < 1) return "Kitten";
+    if (years < 3) return "Young adult";
+    if (years < 7) return "Adult (prime)";
+    if (years < 11) return "Mature adult";
+    if (years < 15) return "Senior";
+    return "Geriatric — extra care and regular vet checks";
+  }
+  if (species === "horse") {
+    if (years < 1) return "Foal";
+    if (years < 4) return "Young horse, still maturing";
+    if (years < 15) return "Adult (prime)";
+    if (years < 20) return "Older adult";
+    return "Senior";
+  }
+  if (years < 1) return "Calf";
+  if (years < 2) return "Young stock / heifer";
+  if (years < 7) return "Adult";
+  if (years < 10) return "Older adult";
+  return "Senior";
+}
+
+const NAMES = {dog:"🐕 Dog", cat:"🐈 Cat", horse:"🐎 Horse", cow:"🐄 Cow"};
+
+function updateSizeState(){
+  $("dog-size").disabled = $("species").value !== "dog";
+}
+$("species").addEventListener("change", updateSizeState);
+
+$("calc-btn").addEventListener("click", () => {
+  const species = $("species").value;
+  const size = $("dog-size").value;
+  const y = parseFloat($("age-years").value);
+  const m = parseFloat($("age-months").value);
+  const years = (isNaN(y) ? 0 : y) + (isNaN(m) ? 0 : m) / 12;
+  const box = $("result");
+  box.style.display = "block";
+  if (!(years > 0) || years > 60) {
+    $("result-big").textContent = "⚠️";
+    $("result-sub").textContent = "Please enter an age greater than zero.";
+    $("result-stage").textContent = "";
+    lastText = "";
+    return;
+  }
+  let human;
+  if (species === "dog") human = dogHuman(years, size);
+  else if (species === "cat") human = catHuman(years);
+  else if (species === "horse") human = horseHuman(years);
+  else human = cowHuman(years);
+
+  const rounded = Math.round(human * 10) / 10;
+  const humanTxt = (rounded % 1 === 0 ? String(Math.round(rounded)) : rounded.toFixed(1));
+  const ageTxt = (Math.floor(years) > 0 ? Math.floor(years) + (Math.floor(years) === 1 ? " year" : " years") : "") +
+    (Math.round((years % 1) * 12) > 0
+      ? (Math.floor(years) > 0 ? " " : "") + Math.round((years % 1) * 12) + " months"
+      : "");
+  const stage = lifeStage(species, years, size);
+  $("result-big").textContent = "≈ " + humanTxt + " human years";
+  $("result-sub").textContent = NAMES[species] + (species === "dog" ? " (" + size + ")" : "") +
+    ", " + ageTxt + " old — approximately " + humanTxt + " in human terms" +
+    (species === "cow" ? " (very approximate)" : "");
+  $("result-stage").textContent = "Life stage: " + stage;
+  lastText = NAMES[species] + ", " + ageTxt + " old ≈ " + humanTxt +
+    " human years (" + stage + ") — Animal Age Calculator 🐾";
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastText) return;
+  try {
+    await navigator.clipboard.writeText(lastText);
+    alert("Result copied ✓ Paste it into WhatsApp or anywhere else.");
+  } catch(e) {
+    prompt("Copy the result from here:", lastText);
+  }
+});
+
+updateSizeState();
+</script>
+</body>
+</html>
