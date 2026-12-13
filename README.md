@@ -15,8 +15,9 @@ with a custom domain and to apply for Google AdSense.
 | حاسبة جرعات الأدوية | `dosage.html` | `en/dosage.html` |
 | متتبع فقاسة البيض | `incubation.html` | `en/incubation.html` |
 | حاسبة عمر الحيوان | `age.html` | `en/age.html` |
+| حاسبة تكلفة العلف والربح | `feed.html` | `en/feed.html` |
 
-Plus home, About, Privacy and Contact pages in both languages (16 pages total).
+Plus home, About, Privacy and Contact pages in both languages (18 pages total).
 
 ## البنية — Structure
 
@@ -26,9 +27,10 @@ vet-calculators-site/
 ├── gestation.html        ┐
 ├── dosage.html           │ Arabic tool pages
 ├── incubation.html       │
-├── age.html              ┘
+├── age.html              │
+├── feed.html             ┘
 ├── about.html  privacy.html  contact.html
-├── en/                   English mirror (LTR): index + 4 tools + about/privacy/contact
+├── en/                   English mirror (LTR): index + 5 tools + about/privacy/contact
 ├── assets/style.css      shared stylesheet (system fonts, no CDNs)
 ├── sitemap.xml
 └── robots.txt
@@ -64,7 +66,7 @@ vet-calculators-site/
 ### 4) Google AdSense application checklist
 - [ ] Applicant is 18+ with a Google account; one AdSense account per person.
 - [ ] Site live on the **custom domain** with HTTPS (not the `github.io` subdomain).
-- [ ] Original content in place: 4 tool pages with full articles + About/Privacy/Contact in both languages (already done in this repo). More tools/articles over time help approval and traffic.
+- [ ] Original content in place: 5 tool pages with full articles + About/Privacy/Contact in both languages (already done in this repo). More tools/articles over time help approval and traffic.
 - [ ] Privacy page mentions cookies + Google third-party advertising cookies (already written).
 - [ ] Apply at google.com/adsense → add the site → paste the AdSense code snippet into the `<head>` of every page (or use Auto ads) → request review. Review typically takes a few days to 2–4 weeks.
 - [ ] After approval: create ad units and paste each unit's code where the
