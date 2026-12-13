@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug Dosage Calculator for Animals (mg/kg to ml) | Vet Calculators</title>
+<meta name="description" content="Free veterinary dosage calculator: convert an animal's weight and a dose in mg/kg into millilitres to inject or tablets to give, and save the drugs you use most.">
+<link rel="alternate" hreflang="ar" href="https://example.com/dosage.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/dosage.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/dosage.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐾 Vet Calculators<span class="sub">حاسبات بيطرية</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">Gestation Calculator</a>
+      <a href="dosage.html">Dosage Calculator</a>
+      <a href="incubation.html">Incubation Tracker</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="about.html">About</a>
+      <a class="lang" href="../dosage.html">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Drug Dosage Calculator</h1>
+  <p class="lead">Turn a dose in mg/kg into the millilitres to draw up or the tablets to give — just enter the animal's weight, the dose rate, and the concentration on the bottle.</p>
+
+  <div class="disclaimer"><strong>Important:</strong> This calculator only does the arithmetic. Always confirm the dose rate, concentration, route and withdrawal period from the product label or a trusted veterinary source before treating any animal.</div>
+
+  <section class="card">
+    <h2>Calculate a dose</h2>
+    <label for="calc-drug">Saved drug (optional)</label>
+    <select id="calc-drug"><option value="">— Enter manually —</option></select>
+    <div class="row">
+      <div>
+        <label for="calc-weight">Animal weight (kg)</label>
+        <input id="calc-weight" type="number" inputmode="decimal" min="0" step="any" placeholder="25">
+      </div>
+      <div>
+        <label for="calc-dose">Dose rate (mg/kg)</label>
+        <input id="calc-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="10">
+      </div>
+    </div>
+    <label for="calc-mode">How is it given?</label>
+    <select id="calc-mode">
+      <option value="inject">Injection — solution concentration (mg/ml)</option>
+      <option value="tablet">Tablets — strength per tablet (mg)</option>
+    </select>
+    <label for="calc-conc" id="calc-conc-label">Solution concentration (mg/ml)</label>
+    <input id="calc-conc" type="number" inputmode="decimal" min="0" step="any" placeholder="50">
+    <button class="primary" id="calc-btn" type="button">Calculate dose</button>
+    <div class="result" id="calc-result">
+      <div class="big" id="calc-big">—</div>
+      <div class="sub" id="calc-sub">—</div>
+    </div>
+    <p class="hint">Formula: total dose (mg) = weight × dose rate, and volume (ml) = total dose ÷ concentration. Always double-check the dose rate and concentration against a reliable source before giving anything.</p>
+  </section>
+
+  <section class="card">
+    <h2>💊 My saved drugs</h2>
+    <div id="drug-list"></div>
+    <p class="hint">Save the products you use often, with their dose rate and concentration, and they will be ready to pick in the calculator above. Saved on this device only.</p>
+  </section>
+
+  <section class="card">
+    <h2>Add a drug</h2>
+    <label for="drug-name">Drug name</label>
+    <input id="drug-name" type="text" placeholder="e.g. Oxytetracycline LA">
+    <div class="row">
+      <div>
+        <label for="drug-dose">Dose rate (mg/kg)</label>
+        <input id="drug-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="20">
+      </div>
+      <div>
+        <label for="drug-conc">Concentration (mg/ml)</label>
+        <input id="drug-conc" type="number" inputmode="decimal" min="0" step="any" placeholder="200">
+      </div>
+    </div>
+    <button class="primary" id="drug-add-btn" type="button">Save drug</button>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>The one formula behind almost every dose</h2>
+    <p>Nearly every medicine given to an animal starts life as a dose rate: so many milligrams of drug per kilogram of body weight, written as mg/kg. Turning it into an amount you can actually give takes two short steps.</p>
+    <p><strong>Step 1 — total milligrams.</strong> Multiply the animal's weight in kilograms by the dose rate in mg/kg. The kilograms cancel out and you are left with the total number of milligrams the animal needs.</p>
+    <p><strong>Step 2 — millilitres or tablets.</strong> Divide that total by what is in each millilitre of the bottle (the concentration, in mg/ml) to get the volume to inject. For tablets, divide by the milligrams in one tablet instead.</p>
+    <p>Here is a worked example. A 25&nbsp;kg calf needs a drug at 10&nbsp;mg/kg, and the bottle contains 50&nbsp;mg in every millilitre. The total dose is 25 × 10 = 250&nbsp;mg. The volume is 250 ÷ 50 = <strong>5&nbsp;ml</strong>. Written as one line: 25&nbsp;kg × 10&nbsp;mg/kg ÷ 50&nbsp;mg/ml = 5&nbsp;ml. Try those numbers in the calculator above and you will get the same answer.</p>
+
+    <h2>Milligrams are not millilitres</h2>
+    <p>The commonest dosing mistake is confusing mg with ml. A milligram is a weight of drug; a millilitre is a volume of liquid. The two are only linked by the concentration printed on the label. Two bottles of the same drug can hold very different amounts per millilitre — a long-acting product might contain 200&nbsp;mg/ml while a standard one holds 50&nbsp;mg/ml — so the same 250&nbsp;mg dose could be 1.25&nbsp;ml from one bottle and 5&nbsp;ml from the other. Read the concentration every single time.</p>
+
+    <h2>Weigh the animal — properly</h2>
+    <p>The formula is only as good as the weight you feed it. Guessing causes underdosing, which is not harmless: an antibiotic given too low may fail and encourage resistant bacteria, while a wormer given too low leaves the toughest worms alive to breed. A platform scale is best for farm animals; a weigh tape is a reasonable second choice for cattle and horses. Dogs and cats can be weighed on bathroom scales — weigh yourself holding the animal, then subtract your own weight. Weigh growing animals again regularly; last month's weight is not this month's dose.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <ul>
+      <li><strong>Decimal slips.</strong> 0.5&nbsp;ml and 5&nbsp;ml differ tenfold. Say the number out loud: does this volume look reasonable for this animal?</li>
+      <li><strong>Using the wrong species' dose.</strong> A rate that is safe in cattle may be dangerous in a cat. Dose rates are species-specific, not just weight-specific.</li>
+      <li><strong>Forgetting the route.</strong> Some products must go under the skin, others into muscle, and a few must never be injected at all. The label states the route — follow it.</li>
+      <li><strong>Ignoring withdrawal periods.</strong> In animals producing milk or meat, the drug label sets a waiting time before the produce can be sold or consumed. Record the treatment date so you can honour it.</li>
+      <li><strong>Splitting tablets that should not be split.</strong> If the calculator says 0.37 tablets, check whether the tablet is scored and safe to divide, or whether a different strength or a liquid form would dose more accurately.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <h3>Where do I find the dose rate and concentration?</h3>
+      <p>Both are on the product label or leaflet: the dose rate as mg per kg (sometimes as ml per 10&nbsp;kg, which already includes the concentration), and the concentration as mg per ml. If the label gives a ready-made volume per weight, use that directly.</p>
+      <h3>The result is a tiny volume, like 0.08 ml. What should I do?</h3>
+      <p>Use a small syringe — a 1&nbsp;ml syringe is far more accurate at that scale than a 10&nbsp;ml one. If the volume is still too small to measure reliably, ask your vet about a more dilute product or a different formulation.</p>
+      <h3>Can I round the result?</h3>
+      <p>Small rounding to what you can measure accurately is normal — 4.96&nbsp;ml becomes 5&nbsp;ml. Avoid big rounding, especially in small animals, and never round up “for luck”.</p>
+      <h3>Does saving a drug share it anywhere?</h3>
+      <p>No. Saved drugs are kept in your browser on this device only, ready for next time. Nothing is uploaded.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer"><strong>Disclaimer:</strong> This is an educational arithmetic tool for veterinary students, farmers and pet owners. It does not recommend any drug or dose. Always verify dose rates, concentrations, routes and withdrawal periods from the product label or a qualified veterinarian before treating an animal.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>Estimates for planning and education only — always confirm with your veterinarian.</p>
+    <p>© 2026 Vet Calculators</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } },
+  set(key, value){ try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){} }
+};
+let drugs = store.get("va_drugs", []);
+
+/* ---------- dosage calculator ---------- */
+function refreshDrugSelect(){
+  const sel = $("calc-drug");
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— Enter manually —</option>';
+  drugs.forEach((d, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = d.name;
+    sel.appendChild(o);
+  });
+  sel.value = current;
+}
+$("calc-drug").addEventListener("change", e => {
+  const d = drugs[e.target.value];
+  if (!d) return;
+  $("calc-dose").value = d.dose;
+  $("calc-conc").value = d.conc;
+  $("calc-mode").value = "inject";
+  updateConcLabel();
+});
+function updateConcLabel(){
+  $("calc-conc-label").textContent = $("calc-mode").value === "inject"
+    ? "Solution concentration (mg/ml)" : "Strength of one tablet (mg)";
+}
+$("calc-mode").addEventListener("change", updateConcLabel);
+
+$("calc-btn").addEventListener("click", () => {
+  const w = parseFloat($("calc-weight").value);
+  const dose = parseFloat($("calc-dose").value);
+  const conc = parseFloat($("calc-conc").value);
+  const box = $("calc-result");
+  if (!(w > 0 && dose > 0 && conc > 0)) {
+    box.style.display = "block";
+    $("calc-big").textContent = "⚠️";
+    $("calc-sub").textContent = "Please enter weight, dose rate and concentration as numbers greater than zero.";
+    return;
+  }
+  const totalMg = w * dose;
+  const amount = totalMg / conc;
+  box.style.display = "block";
+  if ($("calc-mode").value === "inject") {
+    $("calc-big").textContent = amount.toFixed(2) + " ml";
+    $("calc-sub").textContent = totalMg.toFixed(1) + " mg total  (" + w + " kg × " + dose + " mg/kg ÷ " + conc + " mg/ml)";
+  } else {
+    $("calc-big").textContent = amount.toFixed(2) + " tablets";
+    $("calc-sub").textContent = totalMg.toFixed(1) + " mg total  (" + w + " kg × " + dose + " mg/kg ÷ " + conc + " mg/tablet)";
+  }
+});
+
+/* ---------- saved drugs ---------- */
+function renderDrugs(){
+  const list = $("drug-list");
+  if (!drugs.length) {
+    list.innerHTML = '<div class="empty">No saved drugs yet.<br>Add your first drug using the form below 👇</div>';
+  } else {
+    list.innerHTML = "";
+    drugs.forEach((d, i) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = '<div><div class="name"></div><div class="meta"></div></div>' +
+        '<div class="actions"><button class="icon-btn use" type="button">Use</button>' +
+        '<button class="icon-btn del" type="button">Delete</button></div>';
+      div.querySelector(".name").textContent = d.name;
+      div.querySelector(".meta").textContent = d.dose + " mg/kg · " + d.conc + " mg/ml";
+      div.querySelector(".use").addEventListener("click", () => {
+        $("calc-drug").value = i;
+        $("calc-drug").dispatchEvent(new Event("change"));
+        $("calc-weight").focus();
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+      div.querySelector(".del").addEventListener("click", () => {
+        drugs.splice(i, 1);
+        store.set("va_drugs", drugs);
+        renderDrugs();
+      });
+      list.appendChild(div);
+    });
+  }
+  refreshDrugSelect();
+}
+$("drug-add-btn").addEventListener("click", () => {
+  const name = $("drug-name").value.trim();
+  const dose = parseFloat($("drug-dose").value);
+  const conc = parseFloat($("drug-conc").value);
+  if (!name || !(dose > 0) || !(conc > 0)) { alert("Please enter the drug name, dose rate and concentration correctly."); return; }
+  drugs.push({name: name, dose: dose, conc: conc});
+  store.set("va_drugs", drugs);
+  $("drug-name").value = $("drug-dose").value = $("drug-conc").value = "";
+  renderDrugs();
+});
+
+/* ---------- init ---------- */
+renderDrugs();
+updateConcLabel();
+</script>
+</body>
+</html>
