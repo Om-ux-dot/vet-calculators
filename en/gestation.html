@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livestock Gestation Calculator — Expected Due Date | Vet Calculators</title>
+<meta name="description" content="Free livestock gestation calculator: enter the mating or insemination date to get the expected due date, countdown, pregnancy stage and key milestones for cows, sheep, goats, horses and more.">
+<link rel="alternate" hreflang="ar" href="https://example.com/gestation.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/gestation.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/gestation.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐾 Vet Calculators<span class="sub">حاسبات بيطرية</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">Gestation Calculator</a>
+      <a href="dosage.html">Dosage Calculator</a>
+      <a href="incubation.html">Incubation Tracker</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="about.html">About</a>
+      <a class="lang" href="../gestation.html">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Livestock Gestation Calculator</h1>
+  <p class="lead">Work out the expected due date from the mating or insemination date, follow the countdown and pregnancy milestones, and save your animals so the closest due dates are always on top.</p>
+
+  <section class="card">
+    <h2>New calculation</h2>
+    <label for="species">Species</label>
+    <select id="species"></select>
+    <label for="animal-name">Animal name or tag number (optional)</label>
+    <input id="animal-name" type="text" placeholder="e.g. Daisy / No. 12">
+    <label for="mating-date">Mating / insemination date</label>
+    <input id="mating-date" type="date">
+    <button class="primary" id="calc-btn" type="button">Calculate due date</button>
+
+    <div class="result" id="result">
+      <div class="due">
+        <div class="lbl">Expected due date</div>
+        <div class="date" id="due-date">—</div>
+        <div class="count" id="due-count">—</div>
+      </div>
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="progress-txt" id="prog-txt"></div>
+      <div class="stage" id="stage"></div>
+      <div class="miles">
+        <h3>🗓️ Key pregnancy milestones</h3>
+        <div id="miles-list"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 Save animal</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 Copy result</button>
+      </div>
+      <p class="hint" id="range-hint"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🐾 My animals</h2>
+    <div id="animal-list"></div>
+    <p class="hint">Sorted by closest due date. Saved animals are stored only on this device, in your browser.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>How the gestation calculator works</h2>
+    <p>Every species carries its young for a fairly predictable length of time, known as the gestation period. If you know the day an animal was mated or artificially inseminated, adding the average gestation length for that species gives you a reliable estimate of when she will give birth. That is exactly what this calculator does: pick the species, enter the mating date, and it adds the average number of days — 283 for a cow, 147 for a ewe, 340 for a mare, and so on — to produce the expected due date.</p>
+    <p>Knowing the date in advance is more than a convenience. It lets you plan feed increases in late pregnancy, when most of the foetus grows; schedule drying-off for dairy animals; prepare a clean, quiet birthing area; and be present when labour starts, which is when a little help — or a timely call to the vet — makes the biggest difference. The milestones under each result turn the single due date into a simple timeline: when to confirm the pregnancy, when to step up nutrition, and when to start watching closely.</p>
+
+    <h2>Average gestation length by species</h2>
+    <p>The table below lists the averages used by the calculator together with the normal range. Individual animals vary with breed, age, litter size, season and general condition, so treat the result as the centre of a window rather than an appointment.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Species</th><th>Average (days)</th><th>Typical range (days)</th></tr></thead>
+        <tbody>
+          <tr><td>🐄 Cow</td><td>283</td><td>279–287</td></tr>
+          <tr><td>🐃 Buffalo</td><td>310</td><td>300–320</td></tr>
+          <tr><td>🐑 Sheep</td><td>147</td><td>144–152</td></tr>
+          <tr><td>🐐 Goat</td><td>150</td><td>145–155</td></tr>
+          <tr><td>🐎 Horse</td><td>340</td><td>320–360</td></tr>
+          <tr><td>🫏 Donkey</td><td>365</td><td>360–370</td></tr>
+          <tr><td>🐪 Camel</td><td>390</td><td>360–410</td></tr>
+          <tr><td>🐖 Pig</td><td>114</td><td>112–116</td></tr>
+          <tr><td>🐕 Dog</td><td>63</td><td>58–68</td></tr>
+          <tr><td>🐈 Cat</td><td>65</td><td>63–67</td></tr>
+          <tr><td>🐇 Rabbit</td><td>31</td><td>28–33</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pig farmers remember their figure with the old rule of “three months, three weeks and three days”, which adds up to 114 days. Horses and camels are at the other extreme: a mare’s pregnancy can legitimately run several weeks either side of the average, so the watch period is long and the physical signs matter more than the calendar.</p>
+
+    <h2>Practical tips for the weeks around birth</h2>
+    <ul>
+      <li><strong>Confirm the pregnancy early.</strong> An ultrasound or veterinary examination at the milestone date confirms she is actually pregnant — and, in sheep, goats and dogs, how many young to expect, which changes feeding and preparation.</li>
+      <li><strong>Feed for late pregnancy, not the whole pregnancy.</strong> Most foetal growth happens in the final third. Overfeeding early on mostly makes the mother fat, which can cause difficult births.</li>
+      <li><strong>Prepare the birth area before you need it.</strong> Clean, dry bedding, good light, and a kit with gloves, lubricant, towels and your vet’s number save precious minutes.</li>
+      <li><strong>Watch for the signs, not just the date.</strong> A filling udder, relaxed ligaments around the tail head, restlessness and seeking isolation usually mean birth is close, whatever the calendar says.</li>
+      <li><strong>Record everything.</strong> Note the actual birth date next to the prediction. Over a season or two you will learn whether your own animals tend to run early or late.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <h3>How accurate is the expected due date?</h3>
+      <p>For most farm species it lands within a few days of the real birth, provided the mating date is correct. The ranges in the table show the normal spread; twins and triplets often arrive slightly early, and a first-time mother may run a little late.</p>
+      <h3>What if I only know the week she was with the male?</h3>
+      <p>Use the middle day of that week as the mating date and widen your watch window by the same number of days on each side. Getting the pregnancy confirmed and aged by a vet will narrow it down considerably.</p>
+      <h3>My animal is past her due date. Should I worry?</h3>
+      <p>A few days over is common and usually harmless, especially in horses. But if she is well past the top of the normal range, seems unwell, or shows straining without progress, contact a veterinarian promptly rather than waiting.</p>
+      <h3>Does the calculator save my animals?</h3>
+      <p>Yes — tap “Save animal” and she is added to your list, sorted by due date. The data stays in your browser on this device; nothing is uploaded anywhere.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer"><strong>Disclaimer:</strong> Due dates are estimates based on average gestation lengths and can differ from animal to animal. This tool is for planning and education and does not replace veterinary care — please involve your vet for pregnancy checks and around birth, especially if anything seems wrong.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>Estimates for planning and education only — always confirm with your veterinarian.</p>
+    <p>© 2026 Vet Calculators</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+
+/* gestation = average days; range = typical min–max;
+   miles: {day: days after mating} or {before: days before due date} */
+const SPECIES = [
+  {id:"cow", emoji:"🐄", name:"Cow", gestation:283, range:"279–287", miles:[
+    {day:35, text:"Confirm pregnancy with a veterinary check (ultrasound or palpation)"},
+    {before:60, text:"Dry off if she is a dairy cow"},
+    {before:21, text:"Close-up period: adjust feeding and monitor more closely"},
+    {before:7, text:"Watch for signs of calving and prepare a clean calving area"}]},
+  {id:"buffalo", emoji:"🐃", name:"Buffalo", gestation:310, range:"300–320", miles:[
+    {day:40, text:"Confirm pregnancy with a veterinary check"},
+    {before:60, text:"Dry off if she is a milking buffalo"},
+    {before:21, text:"Close-up period: adjust feeding and monitor more closely"},
+    {before:7, text:"Watch for signs of calving and prepare a clean calving area"}]},
+  {id:"sheep", emoji:"🐑", name:"Sheep (ewe)", gestation:147, range:"144–152", miles:[
+    {day:45, text:"Ultrasound to confirm pregnancy and count lambs"},
+    {before:45, text:"Increase feeding — most lamb growth happens in the last 6 weeks"},
+    {before:14, text:"Trim wool around the udder and prepare the lambing area"},
+    {before:5, text:"Check daily for signs of lambing"}]},
+  {id:"goat", emoji:"🐐", name:"Goat (doe)", gestation:150, range:"145–155", miles:[
+    {day:45, text:"Ultrasound to confirm pregnancy and count kids"},
+    {before:45, text:"Increase feeding — most kid growth happens in the last 6 weeks"},
+    {before:14, text:"Prepare a clean, dry kidding area"},
+    {before:5, text:"Check daily for signs of kidding"}]},
+  {id:"horse", emoji:"🐎", name:"Horse (mare)", gestation:340, range:"320–360", miles:[
+    {day:16, text:"Early ultrasound — rule out twins"},
+    {day:90, text:"Routine veterinary follow-up and vaccinations as advised"},
+    {before:30, text:"Gradually increase feeding in the final month"},
+    {before:14, text:"Watch for foaling signs (udder filling, muscles relaxing)"}]},
+  {id:"donkey", emoji:"🫏", name:"Donkey (jenny)", gestation:365, range:"360–370", miles:[
+    {day:30, text:"Confirm pregnancy with a veterinary check"},
+    {before:30, text:"Gradually increase feeding in the final month"},
+    {before:14, text:"Watch for signs that foaling is near"}]},
+  {id:"camel", emoji:"🐪", name:"Camel", gestation:390, range:"360–410", miles:[
+    {day:60, text:"Confirm pregnancy with a veterinary check"},
+    {before:30, text:"Closer feeding and monitoring in the final month"},
+    {before:14, text:"Watch for signs of calving and prepare the area"}]},
+  {id:"pig", emoji:"🐖", name:"Pig (sow)", gestation:114, range:"112–116", miles:[
+    {day:28, text:"Confirm pregnancy by ultrasound"},
+    {before:14, text:"Increase feeding in the last two weeks"},
+    {before:5, text:"Move her to the farrowing area and prepare it"}]},
+  {id:"dog", emoji:"🐕", name:"Dog", gestation:63, range:"58–68", miles:[
+    {day:28, text:"Ultrasound to confirm pregnancy"},
+    {day:45, text:"X-ray to count puppies (after day 45)"},
+    {before:7, text:"Prepare the whelping box and take her temperature daily"}]},
+  {id:"cat", emoji:"🐈", name:"Cat", gestation:65, range:"63–67", miles:[
+    {day:28, text:"Ultrasound to confirm pregnancy"},
+    {before:14, text:"Increase feeding and prepare a quiet place for queening"},
+    {before:5, text:"Watch for signs that birth is near"}]},
+  {id:"rabbit", emoji:"🐇", name:"Rabbit (doe)", gestation:31, range:"28–33", miles:[
+    {day:13, text:"Palpate the abdomen to confirm pregnancy"},
+    {day:28, text:"Put in a nest box with clean straw"},
+    {before:2, text:"Keep things quiet and observe from a distance"}]}
+];
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let animals = store.get("lg_animals", []);
+let lastCalc = null;
+
+function parseDate(v){ const p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function isoDate(d){
+  const m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+function fmt(date){
+  return date.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function todayStart(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function speciesById(id){ return SPECIES.find(s => s.id === id); }
+
+function compute(species, mating){
+  const due = new Date(mating.getTime() + species.gestation * DAY);
+  const elapsed = Math.round((todayStart() - mating) / DAY);
+  const remaining = Math.round((due - todayStart()) / DAY);
+  return {due: due, elapsed: elapsed, remaining: remaining};
+}
+function stageText(species, elapsed){
+  if (elapsed < 0) return "That mating date is in the future — please check the date you entered.";
+  const p = elapsed / species.gestation;
+  if (p >= 1) return "Past the expected date — keep in touch with your veterinarian.";
+  if (p < 1/3) return "First third of pregnancy";
+  if (p < 2/3) return "Second third of pregnancy";
+  return "Final third — getting ready for birth";
+}
+
+function renderResult(species, name, mating){
+  const r = compute(species, mating);
+  lastCalc = {speciesId: species.id, name: name, matingISO: isoDate(mating), due: r.due, remaining: r.remaining};
+  $("result").style.display = "block";
+  $("due-date").textContent = fmt(r.due);
+  $("due-count").textContent =
+    r.remaining > 1 ? r.remaining + " days to go" :
+    r.remaining === 1 ? "1 day to go — tomorrow! 🎉" :
+    r.remaining === 0 ? "Due today! 🎉" :
+    Math.abs(r.remaining) + (Math.abs(r.remaining) === 1 ? " day" : " days") + " past the expected date";
+  const pct = Math.max(0, Math.min(100, (r.elapsed / species.gestation) * 100));
+  $("prog-bar").style.width = pct + "%";
+  $("prog-txt").textContent = "Day " + Math.max(0, r.elapsed) + " of " + species.gestation + " (" + Math.round(pct) + "%)";
+  $("stage").textContent = stageText(species, r.elapsed);
+  $("range-hint").textContent = "Average gestation for a " + species.name.toLowerCase() + " is about " +
+    species.gestation + " days, with a typical range of " + species.range + " days — so treat the date as an estimate.";
+
+  const list = $("miles-list");
+  list.innerHTML = "";
+  let nextMarked = false;
+  species.miles.forEach(m => {
+    const when = m.day !== undefined
+      ? new Date(mating.getTime() + m.day * DAY)
+      : new Date(r.due.getTime() - m.before * DAY);
+    const done = todayStart() >= when;
+    const div = document.createElement("div");
+    div.className = "mile" + (done ? " done" : (!nextMarked ? " next" : ""));
+    if (!done) nextMarked = true;
+    div.innerHTML = '<div class="dot">' + (done ? "✓" : "•") + '</div>' +
+      '<div><div></div><div class="when"></div></div>';
+    div.children[1].children[0].textContent = m.text;
+    div.querySelector(".when").textContent = fmt(when);
+    list.appendChild(div);
+  });
+}
+
+$("calc-btn").addEventListener("click", () => {
+  const species = speciesById($("species").value);
+  const v = $("mating-date").value;
+  if (!species || !v) { alert("Please choose a species and a mating date."); return; }
+  renderResult(species, $("animal-name").value.trim(), parseDate(v));
+});
+
+$("save-btn").addEventListener("click", () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  animals.push({
+    name: lastCalc.name || species.name,
+    speciesId: lastCalc.speciesId,
+    matingISO: lastCalc.matingISO
+  });
+  store.set("lg_animals", animals);
+  renderAnimals();
+  alert("Saved " + (lastCalc.name || species.name) + " to My animals ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  const text = species.emoji + " " + (lastCalc.name || species.name) +
+    "\nMating date: " + fmt(parseDate(lastCalc.matingISO)) +
+    "\nExpected due date: " + fmt(lastCalc.due) +
+    "\n" + (lastCalc.remaining >= 0
+      ? lastCalc.remaining + " days to go"
+      : Math.abs(lastCalc.remaining) + " days past the expected date") +
+    "\n— Livestock Gestation Calculator 🐄";
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Result copied ✓ Paste it into WhatsApp or anywhere else.");
+  } catch(e) {
+    prompt("Copy the result from here:", text);
+  }
+});
+
+function renderAnimals(){
+  const list = $("animal-list");
+  if (!animals.length) {
+    list.innerHTML = '<div class="empty">No saved animals yet.<br>Calculate a due date, then tap “Save animal” 👆</div>';
+    return;
+  }
+  const rows = animals.map((a, i) => {
+    const species = speciesById(a.speciesId);
+    if (!species) return null;
+    const r = compute(species, parseDate(a.matingISO));
+    return {a: a, i: i, species: species, due: r.due, remaining: r.remaining};
+  }).filter(Boolean).sort((x, y) => x.remaining - y.remaining);
+
+  list.innerHTML = "";
+  rows.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "animal";
+    const badgeCls = row.remaining < 0 ? "badge over" : row.remaining <= 14 ? "badge soon" : "badge";
+    const badgeTxt = row.remaining > 1 ? row.remaining + " days" :
+                     row.remaining === 1 ? "Tomorrow!" :
+                     row.remaining === 0 ? "Today! 🎉" :
+                     Math.abs(row.remaining) + "d over";
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="' + badgeCls + '"><small>remaining</small>' + badgeTxt + '</div>' +
+      '<button class="del" type="button">Delete</button>';
+    div.querySelector(".name").textContent = row.species.emoji + " " + row.a.name;
+    div.querySelector(".meta").textContent =
+      "Mated: " + fmt(parseDate(row.a.matingISO)) + " · Due: " + fmt(row.due);
+    div.querySelector(".del").addEventListener("click", () => {
+      animals.splice(row.i, 1);
+      store.set("lg_animals", animals);
+      renderAnimals();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+SPECIES.forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.id;
+  o.textContent = s.emoji + " " + s.name + " — " + s.gestation + " days";
+  $("species").appendChild(o);
+});
+$("mating-date").value = isoDate(todayStart());
+renderAnimals();
+</script>
+</body>
+</html>
