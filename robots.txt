@@ -1,0 +1,5 @@
+# Replace example.com with the real domain after purchase.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
