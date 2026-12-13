@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feed Cost &amp; Profit Calculator — Are Your Cows Making Money? | Vet Calculators</title>
+<meta name="description" content="Free feed cost and profit calculator for cattle, buffalo, sheep and goats: enter concentrate and roughage amounts and prices plus milk yield or daily weight gain to see daily and monthly profit, feed cost per litre, and your break-even price.">
+<link rel="alternate" hreflang="ar" href="https://example.com/feed.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/feed.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/feed.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐾 Vet Calculators<span class="sub">حاسبات بيطرية</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">Gestation Calculator</a>
+      <a href="dosage.html">Dosage Calculator</a>
+      <a href="incubation.html">Incubation Tracker</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="feed.html">Feed Calculator</a>
+      <a href="about.html">About</a>
+      <a class="lang" href="../feed.html">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Feed Cost &amp; Profit Calculator</h1>
+  <p class="lead">Feed is the biggest expense on any farm — but do you know what a litre of your milk really costs to produce? Enter your feed amounts and prices and your animals' production, and the calculator shows your daily cost, your profit or loss, and the break-even price below which you start losing money.</p>
+
+  <section class="card">
+    <h2>Herd and feed details</h2>
+    <div class="row">
+      <div>
+        <label for="species">Species</label>
+        <select id="species">
+          <option value="cow">🐄 Cattle</option>
+          <option value="buffalo">🐃 Buffalo</option>
+          <option value="sheep">🐑 Sheep</option>
+          <option value="goat">🐐 Goats</option>
+        </select>
+      </div>
+      <div>
+        <label for="heads">Number of animals</label>
+        <input id="heads" type="number" min="1" step="1" value="10">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="conc-kg">Concentrate (kg / head / day)</label>
+        <input id="conc-kg" type="number" min="0" step="0.1" value="8">
+      </div>
+      <div>
+        <label for="conc-price">Concentrate price (per kg)</label>
+        <input id="conc-price" type="number" min="0" step="0.01" value="0.45">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="rough-kg">Roughage: hay / silage / green fodder (kg / head / day)</label>
+        <input id="rough-kg" type="number" min="0" step="0.1" value="15">
+      </div>
+      <div>
+        <label for="rough-price">Roughage price (per kg)</label>
+        <input id="rough-price" type="number" min="0" step="0.01" value="0.12">
+      </div>
+    </div>
+    <label for="other-cost">Other daily costs per head (medicine, labour, power… optional)</label>
+    <input id="other-cost" type="number" min="0" step="0.1" value="0">
+
+    <label>Production type</label>
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" id="mode-milk">🥛 Milk production</button>
+      <button type="button" id="mode-meat">🥩 Fattening (weight gain)</button>
+    </div>
+    <div class="row" id="milk-inputs">
+      <div>
+        <label for="milk-liters">Milk yield (litres / head / day)</label>
+        <input id="milk-liters" type="number" min="0" step="0.5" value="20">
+      </div>
+      <div>
+        <label for="milk-price">Milk price (per litre)</label>
+        <input id="milk-price" type="number" min="0" step="0.01" value="0.55">
+      </div>
+    </div>
+    <div class="row" id="meat-inputs" style="display:none">
+      <div>
+        <label for="gain-kg">Daily weight gain (kg / head / day)</label>
+        <input id="gain-kg" type="number" min="0" step="0.05" value="1.2">
+      </div>
+      <div>
+        <label for="meat-price">Live-weight price (per kg)</label>
+        <input id="meat-price" type="number" min="0" step="0.1" value="3.5">
+      </div>
+    </div>
+    <p class="hint">Choosing a species fills in typical amounts — adjust any number to match your farm. Prices are in your own currency; the result updates as you type.</p>
+
+    <div class="result" id="result" style="display:block">
+      <div class="due">
+        <div class="lbl" id="profit-lbl">Net profit per head per day</div>
+        <div class="date" id="profit-head">—</div>
+        <div class="count" id="profit-herd">—</div>
+      </div>
+      <div id="rows" style="margin-top:14px"></div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 Save scenario</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 Copy result</button>
+      </div>
+      <p class="hint">Figures are estimates based on the prices you entered; feed, milk and meat prices vary by region and season.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📂 My saved scenarios</h2>
+    <div id="scenario-list"></div>
+    <p class="hint">Save several scenarios (for example before and after a feed-price rise) and compare them. Data is stored on your device only and never sent to a server.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>How feed cost and profit are calculated</h2>
+    <p>The maths itself is simple; the value is seeing everything in one picture. Daily feed cost per head is the concentrate amount multiplied by its price per kilogram, plus the roughage (hay, silage or green fodder) multiplied by its price. Add other daily costs such as medicine, labour and power, divided across the herd, and you have the full cost of keeping one animal for one day. Against that, daily revenue is milk yield multiplied by the price per litre, or — for fattening animals — daily weight gain multiplied by the live-weight price. The difference is your net profit or loss, scaled by herd size and by thirty days so you can see the monthly picture.</p>
+    <p>Two further numbers matter just as much. <strong>Feed cost per litre</strong> tells you what you spend on feed to produce one litre of milk (or one kilogram of gain). The <strong>break-even price</strong> is the lowest selling price at which you stop losing money. If your selling price sits comfortably above it, the enterprise is healthy; if it drifts close to or below it, you are working almost for free, however good production looks.</p>
+
+    <h2>How much does an animal actually eat? The dry-matter rule</h2>
+    <p>Feed amounts are easy to misjudge because green roughage is mostly water: fresh green fodder is only about 15–20% dry matter, while hay and concentrate are over 85%. A practical rule of thumb is that an animal eats dry matter equal to roughly 2.5–3% of its body weight per day for dairy cattle, and about 2–2.5% for fattening stock, sheep and goats. A 500 kg cow therefore needs roughly 12.5–15 kg of dry matter daily from concentrate and roughage combined. Use this to sanity-check your numbers: if they add up to far less, either production is about to fall, or there is feed whose cost you are not counting.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Animal</th><th>Dry matter per day (approx.)</th><th>Typical concentrate</th><th>Typical daily output</th></tr></thead>
+        <tbody>
+          <tr><td>🐄 Dairy cow</td><td>12.5–15 kg</td><td>6–10 kg</td><td>15–30 litres of milk</td></tr>
+          <tr><td>🐃 Dairy buffalo</td><td>13–16 kg</td><td>6–9 kg</td><td>8–15 litres of milk</td></tr>
+          <tr><td>🐑 Ewe</td><td>1.2–1.8 kg</td><td>0.3–0.7 kg</td><td>0.5–1.5 litres of milk</td></tr>
+          <tr><td>🐐 Dairy goat</td><td>1.5–2.2 kg</td><td>0.4–0.8 kg</td><td>1.5–3.5 litres of milk</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These are guide ranges only — breed, weight, stage of lactation and feed quality all shift the real requirement, so treat them as a starting point, not a ready-made ration.</p>
+
+    <h2>Where the money leaks away</h2>
+    <ul>
+      <li><strong>Waste and spoilage:</strong> feed trampled underfoot, spoiled in storage, or offered beyond what animals eat. Losing 10% of your feed means your true cost is 10% higher than calculated.</li>
+      <li><strong>Overfeeding protein:</strong> ration protein above the animal's need adds no milk or growth, but raises the price of every kilogram.</li>
+      <li><strong>Price swings:</strong> concentrate prices move with global maize and soybean markets while milk prices can sit still for months. Re-run the numbers whenever an important price changes.</li>
+      <li><strong>Non-producing animals:</strong> a dry, sick or late-pregnant cow eats every day with no revenue against it. Count producing animals, not just total head.</li>
+      <li><strong>Ignoring small costs:</strong> medicine, vaccination, labour and fuel look minor per day, but across a month and a whole herd they often decide profit versus loss.</li>
+    </ul>
+
+    <h2>Cutting cost without hurting production</h2>
+    <ul>
+      <li>Buy roughage in its season of plenty and store it well as silage or hay; the gap between in-season and scarcity prices is large.</li>
+      <li>Group animals by production level: high yielders get the richer ration, low yielders do not need the same concentrate.</li>
+      <li>Watch refusals in the trough. Heavy leftovers mean you offer too much, or feed quality is poor.</li>
+      <li>Never slash feed suddenly to save money — milk yield drops fast and recovers slowly. Change gradually.</li>
+      <li>Invest in herd health: untreated internal parasites can steal a large share of the feed you pay for.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <h3>Is the result my final net profit?</h3>
+      <p>It is a daily operating margin. It excludes the animals' purchase price, depreciation, and the value of calves and manure — include those in your yearly accounts.</p>
+      <h3>My feed price is per tonne or per sack — how do I enter it?</h3>
+      <p>Divide the tonne price by 1,000, or the sack price by its weight in kilograms. Concentrate at 450 per tonne is 0.45 per kilogram.</p>
+      <h3>Milk yield differs from cow to cow. What should I enter?</h3>
+      <p>The average yield of the producing animals, counting only producing head. For more precision, calculate each production group separately and save each as a scenario.</p>
+      <h3>Is my data stored online?</h3>
+      <p>No. Saved scenarios stay in your own browser (localStorage) and never reach us or anyone else.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer">⚠️ This calculator is a planning estimate. Prices and amounts vary by region, season, breed and feed quality. Do not change your animals' ration on its basis alone — review any major change with a veterinarian or livestock nutritionist.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>Estimates for planning and education only — always confirm with your veterinarian.</p>
+    <p>© 2026 Vet Calculators</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* presets: typical daily amounts per head; user can override everything */
+const PRESETS = {
+  cow:     {name:"Cattle",  heads:10, concKg:8,   roughKg:15,  milk:20,  gain:1.2},
+  buffalo: {name:"Buffalo", heads:10, concKg:8,   roughKg:18,  milk:12,  gain:1.0},
+  sheep:   {name:"Sheep",   heads:50, concKg:0.5, roughKg:1.2, milk:1,   gain:0.25},
+  goat:    {name:"Goats",   heads:50, concKg:0.6, roughKg:1.5, milk:2.5, gain:0.15}
+};
+let mode = "milk";
+let last = null;
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let scenarios = store.get("feed_scenarios", []);
+
+function num(id){ const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+function fmt(n){
+  return n.toLocaleString("en-US", {minimumFractionDigits:0, maximumFractionDigits:2});
+}
+function money(n){ return fmt(n); }
+
+function readInputs(){
+  return {
+    species: $("species").value,
+    heads: Math.max(1, Math.round(num("heads")) || 1),
+    concKg: num("conc-kg"), concPrice: num("conc-price"),
+    roughKg: num("rough-kg"), roughPrice: num("rough-price"),
+    other: num("other-cost"),
+    mode: mode,
+    milk: num("milk-liters"), milkPrice: num("milk-price"),
+    gain: num("gain-kg"), meatPrice: num("meat-price")
+  };
+}
+
+function compute(v){
+  const feedHead = v.concKg * v.concPrice + v.roughKg * v.roughPrice;
+  const costHead = feedHead + v.other;
+  const output = v.mode === "milk" ? v.milk : v.gain;          // litres or kg gain
+  const price  = v.mode === "milk" ? v.milkPrice : v.meatPrice;
+  const revenueHead = output * price;
+  const profitHead = revenueHead - costHead;
+  return {
+    feedHead: feedHead,
+    costHead: costHead,
+    costHerd: costHead * v.heads,
+    revenueHead: revenueHead,
+    revenueHerd: revenueHead * v.heads,
+    profitHead: profitHead,
+    profitHerd: profitHead * v.heads,
+    profitMonth: profitHead * v.heads * 30,
+    feedPerUnit: output > 0 ? feedHead / output : null,       // feed cost per litre / per kg gain
+    breakEven: output > 0 ? costHead / output : null          // min selling price to not lose
+  };
+}
+
+function row(label, value, strong){
+  return '<div class="item"><div class="name" style="font-weight:' + (strong ? "800" : "600") + '">' +
+    label + '</div><div style="font-weight:800">' + value + '</div></div>';
+}
+
+function render(){
+  const v = readInputs();
+  const r = compute(v);
+  last = {v: v, r: r};
+  const unit = v.mode === "milk" ? "litre of milk" : "kg of gain";
+  const profit = r.profitHead >= 0;
+
+  $("profit-lbl").textContent = profit ? "Net profit per head per day" : "Net loss per head per day";
+  const ph = $("profit-head");
+  ph.textContent = money(Math.abs(r.profitHead));
+  ph.style.color = profit ? "var(--green)" : "var(--danger)";
+  const pherd = $("profit-herd");
+  pherd.textContent = (profit ? "Herd profit: " : "Herd loss: ") +
+    money(Math.abs(r.profitHerd)) + " per day · " + money(Math.abs(r.profitMonth)) + " per month";
+  pherd.style.color = profit ? "var(--amber2)" : "var(--danger)";
+
+  $("rows").innerHTML =
+    row("Feed cost per head / day", money(r.feedHead)) +
+    row("Full cost per head / day", money(r.costHead)) +
+    row("Herd cost (" + v.heads + " head) / day", money(r.costHerd)) +
+    row("Revenue per head / day", money(r.revenueHead)) +
+    row("Herd revenue / day", money(r.revenueHerd)) +
+    row("Feed cost per " + unit, r.feedPerUnit === null ? "—" : money(r.feedPerUnit)) +
+    row("Break-even price per " + unit, r.breakEven === null ? "—" : money(r.breakEven), true);
+}
+
+function setMode(m){
+  mode = m;
+  $("milk-inputs").style.display = m === "milk" ? "flex" : "none";
+  $("meat-inputs").style.display = m === "meat" ? "flex" : "none";
+  const on  = "background:var(--green2);color:#fff;border:none";
+  const off = "background:transparent;color:var(--text);border:1px solid var(--line)";
+  $("mode-milk").style.cssText = m === "milk" ? on : off;
+  $("mode-meat").style.cssText = m === "meat" ? on : off;
+  render();
+}
+
+function applyPreset(id){
+  const p = PRESETS[id];
+  if (!p) return;
+  $("heads").value = p.heads;
+  $("conc-kg").value = p.concKg;
+  $("rough-kg").value = p.roughKg;
+  $("milk-liters").value = p.milk;
+  $("gain-kg").value = p.gain;
+  render();
+}
+
+function summaryText(v, r){
+  const p = PRESETS[v.species];
+  const lines = [
+    "🌾 Feed Cost & Profit Calculator — " + (p ? p.name : v.species) + " (" + v.heads + " head)",
+    "Feed cost per head: " + money(r.feedHead) + " / day",
+    v.mode === "milk"
+      ? "Production: " + fmt(v.milk) + " litres × " + money(v.milkPrice) + " = " + money(r.revenueHead) + " / head / day"
+      : "Gain: " + fmt(v.gain) + " kg × " + money(v.meatPrice) + " = " + money(r.revenueHead) + " / head / day",
+    (r.profitHead >= 0 ? "Net profit: " : "Net loss: ") + money(Math.abs(r.profitHead)) +
+      " / head / day · " + money(Math.abs(r.profitHerd)) + " herd / day · " +
+      money(Math.abs(r.profitMonth)) + " / month"
+  ];
+  if (r.breakEven !== null) {
+    lines.push("Break-even price: " + money(r.breakEven) + " per " + (v.mode === "milk" ? "litre of milk" : "kg of gain"));
+  }
+  lines.push("— Vet Calculators 🐾");
+  return lines.join("\n");
+}
+
+$("save-btn").addEventListener("click", () => {
+  if (!last) return;
+  const p = PRESETS[last.v.species];
+  const label = prompt("Scenario name:", (p ? p.name : "") + " — " + last.v.heads + " head");
+  if (label === null) return;
+  scenarios.push({label: label.trim() || "Scenario", v: last.v});
+  store.set("feed_scenarios", scenarios);
+  renderScenarios();
+  alert("Scenario saved ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!last) return;
+  const text = summaryText(last.v, last.r);
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Result copied ✓ Paste it into WhatsApp or anywhere.");
+  } catch(e) {
+    prompt("Copy the result from here:", text);
+  }
+});
+
+function renderScenarios(){
+  const list = $("scenario-list");
+  if (!scenarios.length) {
+    list.innerHTML = '<div class="empty">No saved scenarios yet.<br>Set your numbers, then tap “Save scenario” 👆</div>';
+    return;
+  }
+  list.innerHTML = "";
+  scenarios.forEach((s, i) => {
+    const r = compute(s.v);
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="actions">' +
+        '<button class="icon-btn load" type="button">Load</button>' +
+        '<button class="icon-btn del" type="button">Delete</button>' +
+      '</div>';
+    div.querySelector(".name").textContent = "🌾 " + s.label;
+    div.querySelector(".meta").textContent =
+      (r.profitHead >= 0 ? "Profit " : "Loss ") + money(Math.abs(r.profitHead)) +
+      " / head / day · " + money(Math.abs(r.profitMonth)) + " / month for the herd";
+    div.querySelector(".load").addEventListener("click", () => {
+      $("species").value = s.v.species;
+      $("heads").value = s.v.heads;
+      $("conc-kg").value = s.v.concKg;   $("conc-price").value = s.v.concPrice;
+      $("rough-kg").value = s.v.roughKg; $("rough-price").value = s.v.roughPrice;
+      $("other-cost").value = s.v.other;
+      $("milk-liters").value = s.v.milk; $("milk-price").value = s.v.milkPrice;
+      $("gain-kg").value = s.v.gain;     $("meat-price").value = s.v.meatPrice;
+      setMode(s.v.mode);
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+    div.querySelector(".del").addEventListener("click", () => {
+      scenarios.splice(i, 1);
+      store.set("feed_scenarios", scenarios);
+      renderScenarios();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+["heads","conc-kg","conc-price","rough-kg","rough-price","other-cost",
+ "milk-liters","milk-price","gain-kg","meat-price"].forEach(id => {
+  $(id).addEventListener("input", render);
+});
+$("species").addEventListener("change", e => applyPreset(e.target.value));
+$("mode-milk").addEventListener("click", () => setMode("milk"));
+$("mode-meat").addEventListener("click", () => setMode("meat"));
+setMode("milk");
+renderScenarios();
+</script>
+</body>
+</html>
