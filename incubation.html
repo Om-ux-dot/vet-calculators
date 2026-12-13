@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متتبع فقاسة البيض — موعد فقس الدجاج والبط والرومي والإوز والسمان | حاسبات بيطرية</title>
+<meta name="description" content="متتبع حضانة بيض مجاني: احسب موعد الفقس ويوم الإغلاق (Lockdown) للدجاج والبط والرومي والإوز والسمان من تاريخ وضع البيض، مع الحرارة والرطوبة المطلوبة وإرشادات التقليب والفحص بالضوء وحفظ دفعاتك.">
+<link rel="alternate" hreflang="ar" href="https://example.com/incubation.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/incubation.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/incubation.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐄 حاسبات بيطرية<span class="sub">Vet Calculators</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">حاسبة الحمل</a>
+      <a href="dosage.html">حاسبة الجرعات</a>
+      <a href="incubation.html">متتبع الفقاسة</a>
+      <a href="age.html">حاسبة العمر</a>
+      <a href="about.html">من نحن</a>
+      <a class="lang" href="en/incubation.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">متتبع فقاسة البيض</h1>
+  <p class="lead">أدخل نوع البيض وتاريخ وضعه في الفقاسة، وستخبرك الأداة بموعد الفقس المتوقع ويوم الإغلاق، وأنت في أي يوم الآن، وماذا تفعل اليوم من حرارة ورطوبة وتقليب وفحص بالضوء.</p>
+
+  <section class="card">
+    <h2>دفعة بيض جديدة</h2>
+    <label for="species">نوع البيض</label>
+    <select id="species"></select>
+    <label for="batch-name">اسم الدفعة (اختياري)</label>
+    <input id="batch-name" type="text" placeholder="مثال: دفعة مارس — بلدي">
+    <div class="row">
+      <div>
+        <label for="start-date">تاريخ وضع البيض</label>
+        <input id="start-date" type="date">
+      </div>
+      <div>
+        <label for="egg-count">عدد البيض (اختياري)</label>
+        <input id="egg-count" type="number" inputmode="numeric" min="0" step="1" placeholder="30">
+      </div>
+    </div>
+    <button class="primary" id="calc-btn" type="button">احسب موعد الفقس</button>
+
+    <div class="result" id="result">
+      <div class="due">
+        <div class="lbl">الفقس المتوقع</div>
+        <div class="date" id="hatch-date">—</div>
+        <div class="count" id="hatch-count">—</div>
+      </div>
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="progress-txt" id="prog-txt"></div>
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="today-guide"></p>
+      <div class="miles">
+        <h3>🗓️ محطات الحضانة</h3>
+        <div id="miles-list"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 حفظ الدفعة</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 نسخ النتيجة</button>
+      </div>
+      <p class="hint">نعدّ يوم وضع البيض «اليوم صفر»، فيكون فقس الدجاج في اليوم 21. القيم المعروضة نطاقات شائعة الاستخدام؛ راجع دليل فقاستك دائمًا.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🥚 دفعاتي المحفوظة</h2>
+    <div id="batch-list"></div>
+    <p class="hint">مرتبة حسب الأقرب للفقس. البيانات محفوظة على جهازك فقط.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>كيف تعمل حضانة البيض؟</h2>
+    <p>الفقاسة تحاكي ما تفعله الدجاجة الراقدة: حرارة ثابتة حول 37.5 درجة مئوية، ورطوبة مضبوطة تمنع جفاف البيضة أكثر من اللازم، وتقليب منتظم يمنع التصاق الجنين بالقشرة. داخل البيضة المخصبة يبدأ الجنين النمو من أول يوم، وتتكون الأوعية الدموية ثم الأعضاء، وفي الأيام الأخيرة يمتص كيس المحّ ويستعد للخروج. مدة هذه الرحلة تختلف باختلاف النوع: 21 يومًا للدجاج، و28 للبط والرومي، ونحو 30 للإوز، و18 فقط لسمان الكوتورنكس.</p>
+    <p>أهم موعدين في أي دفعة هما يوم الفقس ويوم «الإغلاق» (Lockdown) الذي يسبقه بثلاثة أيام. عند الإغلاق نتوقف عن التقليب ونرفع الرطوبة ولا نفتح الفقاسة إلا للضرورة، لأن الكتكوت يكون قد اتخذ وضع الخروج، وفتح الباب يهبط بالرطوبة فتجف الأغشية حوله وقد تحبسه داخل القشرة. متتبع الفقاسة يحسب لك هذين الموعدين وأيام الفحص بالضوء، ويخبرك كل يوم بما ينبغي فعله.</p>
+
+    <h2>الحرارة والرطوبة ومواعيد كل نوع</h2>
+    <p>القيم التالية نطاقات شائعة الاستخدام في الفقاسات المنزلية ذات الهواء المتحرك (بمروحة). قد تختلف التوصيات قليلًا بحسب موديل الفقاسة والسلالة وارتفاع المكان عن سطح البحر، فاجعل دليل جهازك مرجعك الأول، واستخدم ترمومترًا وهيجرومترًا موثوقين للتحقق من قراءات الفقاسة نفسها.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>النوع</th><th>مدة الحضانة</th><th>الحرارة</th><th>الرطوبة</th><th>رطوبة آخر 3 أيام</th><th>يوم الإغلاق</th></tr></thead>
+        <tbody>
+          <tr><td>🐔 دجاج</td><td>21 يومًا</td><td>37.5°م</td><td>50–55٪</td><td>65–70٪</td><td>اليوم 18</td></tr>
+          <tr><td>🦆 بط</td><td>28 يومًا</td><td>37.5°م</td><td>55–60٪</td><td>70–75٪</td><td>اليوم 25</td></tr>
+          <tr><td>🦃 رومي</td><td>28 يومًا</td><td>37.5°م</td><td>نحو 55٪</td><td>نحو 70٪</td><td>اليوم 25</td></tr>
+          <tr><td>🪿 إوز</td><td>30 يومًا</td><td>37.5°م</td><td>55–60٪</td><td>70–75٪</td><td>اليوم 27</td></tr>
+          <tr><td>🐦 سمان</td><td>18 يومًا</td><td>37.5°م</td><td>45–55٪</td><td>65–70٪</td><td>اليوم 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>بيض البط والإوز يستفيد غالبًا من رذاذ ماء فاتر وتبريد قصير يوميًا في النصف الثاني من الحضانة، محاكاةً لعودة الأم مبللة من الماء، لكن اتبع تعليمات فقاستك لأن بعض الموديلات لا توصي بذلك.</p>
+
+    <h2>نصائح لرفع نسبة الفقس</h2>
+    <ul>
+      <li><strong>قبل الوضع:</strong> اجمع بيضًا نظيفًا سليم القشرة من قطيع صحي، وخزّنه بضع أيام فقط في مكان بارد معتدل (نحو 13–18°م) والطرف المدبب لأسفل، مع تقليبه يوميًا. كل يوم تخزين زائد يقلل نسبة الفقس.</li>
+      <li><strong>شغّل الفقاسة قبلها بيوم:</strong> تأكد أن الحرارة والرطوبة مستقرة قبل إدخال البيض، وضع علامة خفيفة بقلم رصاص على جانبي كل بيضة إن كنت تقلّب يدويًا.</li>
+      <li><strong>التقليب:</strong> قلّب البيض ثلاث مرات يوميًا على الأقل (عدد فردي حتى لا يبيت على الجانب نفسه كل ليلة) أو استخدم قلّابًا آليًا، وتوقف تمامًا عند يوم الإغلاق.</li>
+      <li><strong>الفحص بالضوء (Candling):</strong> في غرفة مظلمة سلّط ضوءًا قويًا على البيضة؛ عند اليوم السابع للدجاج سترى شبكة أوعية دموية وجنينًا متحركًا في البيض المخصب، بينما يبقى غير المخصب شفافًا. أعد الفحص قرب اليوم 14، وأخرج البيض الفاسد حتى لا ينفجر ويلوث الباقي. بيض السمان صعب الفحص لقشرته المنقطة، فالفحص اختياري.</li>
+      <li><strong>أيام الإغلاق:</strong> ارفع الرطوبة، ولا تفتح الفقاسة لفضولك. قد تسمع صوت النقر قبل الخروج بيوم، والخروج الكامل قد يستغرق ساعات طويلة.</li>
+      <li><strong>لا تساعد الكتكوت على الخروج</strong> إلا بعد انتظار طويل وبمعرفة؛ التدخل المبكر يمزق أوعية لم تجف بعد وقد يقتل الكتكوت. اترك الصغار في الفقاسة حتى تجف تمامًا ثم انقلها إلى حضّانة دافئة.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <h3>تأخر الفقس يومًا عن الموعد، هل مات البيض؟</h3>
+      <p>ليس بالضرورة. انخفاض الحرارة قليلًا يطيل المدة، وارتفاعها يقصّرها. انتظر يومين إضافيين بعد الموعد مع الحفاظ على الرطوبة، وافحص بالضوء بحثًا عن حركة قبل أن تتخلص من أي بيضة.</p>
+      <h3>كم مرة أفتح الفقاسة في اليوم؟</h3>
+      <p>أقل ما يمكن. افتح فقط للتقليب اليدوي أو إضافة الماء، وبسرعة. وفي أيام الإغلاق الثلاثة الأخيرة لا تفتح إلا لضرورة قصوى، لأن هبوط الرطوبة في هذه المرحلة أخطر ما يكون.</p>
+      <h3>هل أغسل البيض قبل وضعه في الفقاسة؟</h3>
+      <p>الأفضل اختيار بيض نظيف أصلًا وعدم غسله؛ فالقشرة عليها طبقة حماية طبيعية يزيلها الغسل ويسهّل دخول البكتيريا. امسح الأوساخ الجافة بلطف إن وجدت، واستبعد البيض شديد الاتساخ أو المشروخ.</p>
+      <h3>هل تُحفظ دفعاتي على الإنترنت؟</h3>
+      <p>لا، تُخزَّن في متصفح جهازك فقط وتبقى متاحة عند عودتك للصفحة، ولا تُرسل إلى أي خادم.</p>
+    </div>
+
+    <div class="disclaimer">⚠️ القيم المعروضة نطاقات شائعة الاستخدام للفقاسات المنزلية، وقد تختلف بحسب موديل الفقاسة والسلالة والظروف المحلية. راجع دليل جهازك دائمًا، وراقب الحرارة والرطوبة بأدوات قياس موثوقة.</div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+    <p>أدوات حسابية تعليمية للمربين وطلاب الطب البيطري — لا تغني عن استشارة الطبيب البيطري.</p>
+    <p>© 2026 حاسبات بيطرية</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+
+/* days = incubation length; lockdown = days-3; candle = candling day numbers */
+const SPECIES = [
+  {id:"chicken", emoji:"🐔", name:"دجاج", days:21, temp:"37.5°م", hum1:"50–55٪", hum2:"65–70٪", candle:[7,14], note:""},
+  {id:"duck",    emoji:"🦆", name:"بط",   days:28, temp:"37.5°م", hum1:"55–60٪", hum2:"70–75٪", candle:[7,14], note:"يستفيد بيض البط غالبًا من رذاذ ماء فاتر وتبريد قصير يوميًا في النصف الثاني، حسب دليل فقاستك."},
+  {id:"turkey",  emoji:"🦃", name:"رومي", days:28, temp:"37.5°م", hum1:"نحو 55٪", hum2:"نحو 70٪", candle:[7,14], note:""},
+  {id:"goose",   emoji:"🪿", name:"إوز",  days:30, temp:"37.5°م", hum1:"55–60٪", hum2:"70–75٪", candle:[7,14,21], note:"يستفيد بيض الإوز غالبًا من الرش بالماء الفاتر والتبريد القصير في النصف الثاني، حسب دليل فقاستك."},
+  {id:"quail",   emoji:"🐦", name:"سمان (كوتورنكس)", days:18, temp:"37.5°م", hum1:"45–55٪", hum2:"65–70٪", candle:[7], note:"فحص بيض السمان بالضوء صعب لقشرته المنقطة، فهو اختياري."}
+];
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let batches = store.get("vc_incubation", []);
+let lastCalc = null;
+
+function parseDate(v){ const p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function isoOf(date){
+  const p = n => String(n).padStart(2, "0");
+  return date.getFullYear() + "-" + p(date.getMonth()+1) + "-" + p(date.getDate());
+}
+function fmt(date){
+  return date.toLocaleDateString("ar-EG", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function todayStart(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function speciesById(id){ return SPECIES.find(s => s.id === id); }
+function addDays(date, n){ return new Date(date.getTime() + n * DAY); }
+
+function compute(species, start){
+  const hatch = addDays(start, species.days);
+  const lockdown = addDays(start, species.days - 3);
+  const elapsed = Math.round((todayStart() - start) / DAY);
+  const remaining = Math.round((hatch - todayStart()) / DAY);
+  return {hatch: hatch, lockdown: lockdown, elapsed: elapsed, remaining: remaining};
+}
+
+function guideText(species, elapsed){
+  const lockDay = species.days - 3;
+  if (elapsed < 0) return "تاريخ وضع البيض في المستقبل؟ راجع التاريخ المدخل. جهّز الفقاسة وشغّلها قبل الوضع بيوم للتأكد من استقرار الحرارة والرطوبة.";
+  if (elapsed > species.days + 2) return "مرّ أكثر من يومين على موعد الفقس المتوقع. افحص البيض المتبقي بالضوء بحثًا عن حركة، وتخلص بحذر من البيض الفاسد ونظّف الفقاسة جيدًا قبل الدفعة التالية.";
+  if (elapsed >= species.days) return "يوم الفقس! حافظ على الرطوبة " + species.hum2 + " والحرارة " + species.temp + "، ولا تفتح الفقاسة إلا للضرورة. اترك الصغار حتى تجف تمامًا قبل نقلها لحضّانة دافئة، ولا تساعد كتكوتًا على الخروج إلا بعد انتظار طويل وبمعرفة.";
+  if (elapsed >= lockDay) return "أنت في أيام الإغلاق (Lockdown): أوقف التقليب تمامًا، وارفع الرطوبة إلى " + species.hum2 + " مع حرارة " + species.temp + "، ولا تفتح الفقاسة إلا لضرورة قصوى حتى لا تجف الأغشية حول الكتكوت.";
+  let g = "إرشاد اليوم: الحرارة " + species.temp + "، والرطوبة " + species.hum1 +
+    "، واستمر في تقليب البيض (يدويًا 3 مرات يوميًا على الأقل أو بالقلّاب الآلي) حتى يوم الإغلاق (اليوم " + lockDay + ").";
+  const nextCandle = species.candle.find(d => d >= elapsed);
+  if (nextCandle !== undefined) {
+    g += nextCandle === elapsed
+      ? " اليوم مناسب للفحص بالضوء (Candling): ابحث عن شبكة الأوعية الدموية والجنين المتحرك، وأخرج البيض الشفاف أو الفاسد."
+      : " الفحص القادم بالضوء حول اليوم " + nextCandle + ".";
+  }
+  if (species.note) g += " " + species.note;
+  return g;
+}
+
+function renderResult(species, name, start, eggs){
+  const r = compute(species, start);
+  lastCalc = {speciesId: species.id, name: name, startISO: isoOf(start), eggs: eggs, hatch: r.hatch, lockdown: r.lockdown, remaining: r.remaining};
+  $("result").style.display = "block";
+  $("hatch-date").textContent = fmt(r.hatch);
+  $("hatch-count").textContent =
+    r.remaining > 1 ? "متبقي " + r.remaining + " يوم على الفقس" :
+    r.remaining === 1 ? "الفقس متوقع بكرة! 🎉" :
+    r.remaining === 0 ? "الفقس متوقع اليوم! 🎉" :
+    "تأخر " + Math.abs(r.remaining) + " يوم عن الموعد المتوقع";
+  const pct = Math.max(0, Math.min(100, (r.elapsed / species.days) * 100));
+  $("prog-bar").style.width = pct + "%";
+  $("prog-txt").textContent = r.elapsed >= 0
+    ? "أنت في اليوم " + r.elapsed + " من أصل " + species.days + " يوم (" + Math.round(pct) + "٪)"
+    : "لم تبدأ الحضانة بعد";
+  $("stage").textContent = "يوم الإغلاق (إيقاف التقليب): " + fmt(r.lockdown);
+  $("today-guide").textContent = guideText(species, r.elapsed);
+
+  const miles = [{day:0, text:"وضع البيض في الفقاسة"}];
+  species.candle.forEach(d => miles.push({day:d, text:"الفحص بالضوء (Candling) — إخراج البيض غير المخصب أو الفاسد"}));
+  miles.push({day:species.days - 3, text:"يوم الإغلاق: إيقاف التقليب ورفع الرطوبة إلى " + species.hum2});
+  miles.push({day:species.days, text:"يوم الفقس المتوقع 🎉"});
+
+  const list = $("miles-list");
+  list.innerHTML = "";
+  let nextMarked = false;
+  miles.forEach(m => {
+    const when = addDays(start, m.day);
+    const done = todayStart() >= when;
+    const div = document.createElement("div");
+    div.className = "mile" + (done ? " done" : (!nextMarked ? " next" : ""));
+    if (!done) nextMarked = true;
+    div.innerHTML = '<div class="dot">' + (done ? "✓" : "•") + '</div>' +
+      '<div><div></div><div class="when"></div></div>';
+    div.children[1].children[0].textContent = "اليوم " + m.day + " — " + m.text;
+    div.querySelector(".when").textContent = fmt(when);
+    list.appendChild(div);
+  });
+}
+
+$("calc-btn").addEventListener("click", () => {
+  const species = speciesById($("species").value);
+  const v = $("start-date").value;
+  if (!species || !v) { alert("من فضلك اختر نوع البيض وتاريخ وضعه في الفقاسة."); return; }
+  const eggs = parseInt($("egg-count").value, 10);
+  renderResult(species, $("batch-name").value.trim(), parseDate(v), eggs > 0 ? eggs : null);
+});
+
+$("save-btn").addEventListener("click", () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  batches.push({
+    name: lastCalc.name || ("بيض " + species.name),
+    speciesId: lastCalc.speciesId,
+    startISO: lastCalc.startISO,
+    eggs: lastCalc.eggs
+  });
+  store.set("vc_incubation", batches);
+  renderBatches();
+  alert("تم حفظ الدفعة في «دفعاتي المحفوظة» ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  const text = species.emoji + " " + (lastCalc.name || ("بيض " + species.name)) +
+    (lastCalc.eggs ? " (" + lastCalc.eggs + " بيضة)" : "") +
+    "\nوضع البيض: " + fmt(parseDate(lastCalc.startISO)) +
+    "\nيوم الإغلاق: " + fmt(lastCalc.lockdown) +
+    "\nالفقس المتوقع: " + fmt(lastCalc.hatch) +
+    "\n— حاسبات بيطرية 🥚";
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("تم نسخ النتيجة ✓ الصقها في واتساب أو أي مكان.");
+  } catch(e) {
+    prompt("انسخ النتيجة من هنا:", text);
+  }
+});
+
+function renderBatches(){
+  const list = $("batch-list");
+  if (!batches.length) {
+    list.innerHTML = '<div class="empty">لا توجد دفعات محفوظة بعد.<br>احسب موعد فقس ثم اضغط «حفظ الدفعة» 👆</div>';
+    return;
+  }
+  const rows = batches.map((b, i) => {
+    const species = speciesById(b.speciesId);
+    if (!species) return null;
+    const r = compute(species, parseDate(b.startISO));
+    return {b: b, i: i, species: species, hatch: r.hatch, lockdown: r.lockdown, elapsed: r.elapsed, remaining: r.remaining};
+  }).filter(Boolean).sort((x, y) => x.remaining - y.remaining);
+
+  list.innerHTML = "";
+  rows.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "animal";
+    const badgeCls = row.remaining < 0 ? "badge over" : row.remaining <= 3 ? "badge soon" : "badge";
+    const badgeTxt = row.remaining > 1 ? row.remaining + " يوم" :
+                     row.remaining === 1 ? "بكرة!" :
+                     row.remaining === 0 ? "اليوم! 🎉" :
+                     "تأخر " + Math.abs(row.remaining);
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="' + badgeCls + '"><small>متبقي للفقس</small>' + badgeTxt + '</div>' +
+      '<button class="del" type="button">حذف</button>';
+    div.querySelector(".name").textContent = row.species.emoji + " " + row.b.name +
+      (row.b.eggs ? " (" + row.b.eggs + " بيضة)" : "");
+    div.querySelector(".meta").textContent =
+      "اليوم " + Math.max(0, row.elapsed) + " من " + row.species.days +
+      " · الإغلاق: " + fmt(row.lockdown) + " · الفقس: " + fmt(row.hatch);
+    div.querySelector(".del").addEventListener("click", () => {
+      batches.splice(row.i, 1);
+      store.set("vc_incubation", batches);
+      renderBatches();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+SPECIES.forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.id;
+  o.textContent = s.emoji + " " + s.name + " — " + s.days + " يوم";
+  $("species").appendChild(o);
+});
+$("start-date").value = isoOf(todayStart());
+renderBatches();
+</script>
+</body>
+</html>
