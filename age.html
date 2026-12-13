@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة عمر الحيوان بالسنوات البشرية — عمر الكلب والقطة والحصان والبقرة | حاسبات بيطرية</title>
+<meta name="description" content="حاسبة عمر مجانية: حوّل عمر الكلب أو القطة أو الحصان أو البقرة إلى ما يعادله بالسنوات البشرية، مع مراعاة حجم الكلب ومرحلة العمر، وشرح لماذا قاعدة الضرب في 7 غير دقيقة ونصائح لرعاية الحيوان المسن.">
+<link rel="alternate" hreflang="ar" href="https://example.com/age.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/age.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/age.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐄 حاسبات بيطرية<span class="sub">Vet Calculators</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">حاسبة الحمل</a>
+      <a href="dosage.html">حاسبة الجرعات</a>
+      <a href="incubation.html">متتبع الفقاسة</a>
+      <a href="age.html">حاسبة العمر</a>
+      <a href="about.html">من نحن</a>
+      <a class="lang" href="en/age.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">حاسبة عمر الحيوان بالسنوات البشرية</h1>
+  <p class="lead">كم عمر حيوانك «بسنوات الإنسان»؟ اختر النوع وأدخل عمره، وستحسب لك الأداة العمر البشري المكافئ تقريبًا ومرحلة عمره الحالية: صغير أم بالغ أم مسنّ.</p>
+
+  <section class="card">
+    <h2>احسب العمر المكافئ</h2>
+    <label for="species">نوع الحيوان</label>
+    <select id="species">
+      <option value="dog">🐕 كلب</option>
+      <option value="cat">🐈 قطة</option>
+      <option value="horse">🐎 حصان</option>
+      <option value="cow">🐄 بقرة</option>
+    </select>
+    <div id="size-wrap">
+      <label for="dog-size">حجم الكلب عند البلوغ</label>
+      <select id="dog-size">
+        <option value="small">صغير (أقل من 10 كجم تقريبًا)</option>
+        <option value="medium" selected>متوسط (10–25 كجم تقريبًا)</option>
+        <option value="large">كبير (أكثر من 25 كجم تقريبًا)</option>
+      </select>
+    </div>
+    <div class="row">
+      <div>
+        <label for="age-years">العمر (سنوات)</label>
+        <input id="age-years" type="number" inputmode="decimal" min="0" step="any" placeholder="5">
+      </div>
+      <div>
+        <label for="age-months">وشهور إضافية (اختياري)</label>
+        <input id="age-months" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
+      </div>
+    </div>
+    <button class="primary" id="calc-btn" type="button">احسب العمر البشري المكافئ</button>
+    <div class="result" id="result">
+      <div class="big" id="result-big">—</div>
+      <div class="sub" id="result-sub">—</div>
+      <div class="stage" id="result-stage"></div>
+      <div class="btn-row">
+        <button class="btn-copy" id="copy-btn" type="button">📋 نسخ النتيجة</button>
+      </div>
+      <p class="hint">النتيجة تقدير تقريبي مبني على جداول شائعة الاستخدام، وليست قياسًا طبيًا لعمر الحيوان أو صحته.</p>
+    </div>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>لماذا قاعدة «اضرب في 7» غير دقيقة؟</h2>
+    <p>اشتهرت قاعدة أن سنة الكلب تساوي سبع سنوات بشرية، لكنها تبسيط مضلل. فالكلب يبلغ النضج الجنسي والجسدي خلال عامه الأول تقريبًا، وهو ما يعادل مراهقًا بشريًا في الخامسة عشرة، لا طفلًا في السابعة. وبعد العام الثاني يتباطأ تقدمه في العمر مقارنة بالإنسان، فيضيف كل عام لاحق ما بين أربع وست سنوات بشرية بحسب حجمه. ولهذا تعطي القاعدة القديمة أرقامًا صغيرة جدًا للجراء وأرقامًا مبالغًا فيها أحيانًا للكلاب المسنة.</p>
+    <p>الحقيقة أن الحيوانات تشيخ بسرعات مختلفة في مراحل حياتها: نمو سريع جدًا في البداية، ثم سنوات بلوغ مستقرة نسبيًا، ثم تسارع جديد في الشيخوخة. كما يختلف العمر المتوقع بين الأنواع اختلافًا كبيرًا؛ فالقطة قد تعيش 15 إلى 20 عامًا، والحصان 25 إلى 30، بينما نادرًا ما تتجاوز الكلاب العملاقة عشر سنوات. لذلك تستخدم الحاسبة جداول منشورة شائعة لكل نوع بدل رقم واحد ثابت.</p>
+
+    <h2>كيف تحسب الحاسبة؟</h2>
+    <ul>
+      <li><strong>الكلب:</strong> السنة الأولى تعادل نحو 15 سنة بشرية، والثانية تضيف 9 (فيصبح المجموع 24)، ثم تضيف كل سنة تالية نحو 4 سنوات للكلاب الصغيرة و5 للمتوسطة و6 للكبيرة. السلالات العملاقة تشيخ أسرع من ذلك أيضًا.</li>
+      <li><strong>القطة:</strong> السنة الأولى نحو 15، والثانية تصل بها إلى 24، ثم تضيف كل سنة تالية نحو 4 سنوات بشرية.</li>
+      <li><strong>الحصان:</strong> السنة الأولى نحو 6.5، والثانية 13، والثالثة 18، والرابعة 20.5، ثم تضيف كل سنة تالية نحو 2.5 سنة بشرية.</li>
+      <li><strong>البقرة:</strong> قاعدة تقريبية جدًا: السنة الأولى نحو 14، ثم تضيف كل سنة تالية نحو 4 إلى 5 سنوات بشرية.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>النوع</th><th>عمر سنة</th><th>عمر سنتين</th><th>عمر 5 سنوات</th><th>عمر 10 سنوات</th></tr></thead>
+        <tbody>
+          <tr><td>🐕 كلب متوسط الحجم</td><td>15</td><td>24</td><td>39</td><td>64</td></tr>
+          <tr><td>🐈 قطة</td><td>15</td><td>24</td><td>36</td><td>56</td></tr>
+          <tr><td>🐎 حصان</td><td>6.5</td><td>13</td><td>23</td><td>35.5</td></tr>
+          <tr><td>🐄 بقرة</td><td>14</td><td>18.5</td><td>32</td><td>54.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>الأرقام في الجدول سنوات بشرية مكافئة تقريبًا. لاحظ أن الحصان في العاشرة ما زال في عزّ شبابه بمقياس الإنسان، بينما الكلب الكبير في العاشرة مسنّ يحتاج رعاية خاصة؛ ولهذا لا يصح قياس كل الأنواع بمسطرة واحدة.</p>
+
+    <h2>متى يصبح الحيوان مسنًّا؟ وكيف ترعاه؟</h2>
+    <p>يُعد الكلب مسنًّا غالبًا من عمر 7 إلى 10 سنوات بحسب حجمه (الكبير أبكر من الصغير)، والقطة من نحو 11 عامًا، والحصان من نحو 15 عامًا، والبقرة من نحو 8 سنوات في ظروف التربية المعتادة. الشيخوخة ليست مرضًا، لكنها مرحلة تحتاج متابعة أقرب: فحوص دورية عند الطبيب البيطري مرة أو مرتين سنويًا، ومراقبة الوزن والشهية وشرب الماء، والانتباه لصعوبة الحركة أو صعود السلالم، وتغيّر النوم أو السلوك.</p>
+    <ul>
+      <li><strong>الغذاء:</strong> حيوانات مسنة كثيرة تحتاج سعرات أقل حتى لا تسمن، مع بروتين جيد النوعية ما لم يمنع الطبيب ذلك بسبب الكلى أو غيرها.</li>
+      <li><strong>الحركة:</strong> مشي وتمرين معتدل منتظم يحافظ على العضلات والمفاصل، دون إجهاد أو قفز مؤلم.</li>
+      <li><strong>الأسنان والفم:</strong> مشاكل الأسنان شائعة مع التقدم في العمر وتؤثر في الأكل والصحة العامة، فافحص الفم دوريًا.</li>
+      <li><strong>الراحة:</strong> فراش طري دافئ بعيد عن التيارات، وروتين ثابت يقلل التوتر، خصوصًا عند ضعف البصر أو السمع.</li>
+      <li><strong>لا تؤجل الفحص:</strong> العطش الزائد أو فقدان الوزن أو الخمول عند حيوان مسن قد تكون علامات أمراض قابلة للعلاج إذا اكتُشفت مبكرًا.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <h3>هل العمر البشري المكافئ رقم علمي دقيق؟</h3>
+      <p>لا، هو وسيلة تقريبية لمساعدتنا على تصور مرحلة عمر الحيوان واحتياجاته، مبنية على جداول منشورة شائعة. الصحة الفعلية تتأثر بالسلالة والوراثة والغذاء والرعاية أكثر من الرقم وحده.</p>
+      <h3>لماذا يطلب الموقع حجم الكلب؟</h3>
+      <p>لأن الكلاب الكبيرة تشيخ أسرع وتعيش غالبًا أقل من الصغيرة؛ فكلب صغير في العاشرة قد يكون في أواخر منتصف العمر، بينما كلب عملاق في العمر نفسه مسنّ جدًا.</p>
+      <h3>لا أعرف عمر حيواني بالضبط، ماذا أفعل؟</h3>
+      <p>الطبيب البيطري يستطيع تقدير العمر من الأسنان والعينين وحالة الجسم، خصوصًا في الأعمار الصغيرة. أدخل أفضل تقدير لديك واعتبر النتيجة تقريبية.</p>
+      <h3>هل تعيش القطط داخل البيت أطول؟</h3>
+      <p>غالبًا نعم؛ فالقطط المنزلية المحمية من الحوادث والأمراض تعيش عادة أطول بكثير من قطط الشارع، وقد تتجاوز 15 عامًا بصحة جيدة مع الرعاية والمتابعة.</p>
+    </div>
+
+    <div class="disclaimer">⚠️ النتائج تقديرات تقريبية للاسترشاد فقط، مبنية على جداول عمر شائعة الاستخدام، ولا تعكس بالضرورة صحة حيوانك أو عمره المتوقع. المتابعة الدورية مع الطبيب البيطري هي المرجع الحقيقي لرعايته في كل مرحلة.</div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+    <p>أدوات حسابية تعليمية للمربين وطلاب الطب البيطري — لا تغني عن استشارة الطبيب البيطري.</p>
+    <p>© 2026 حاسبات بيطرية</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let lastText = "";
+
+const NAMES = {dog:"الكلب", cat:"القطة", horse:"الحصان", cow:"البقرة"};
+const EMOJI = {dog:"🐕", cat:"🐈", horse:"🐎", cow:"🐄"};
+
+/* Human-equivalent years for animal age t (years, fractional allowed). */
+function humanAge(species, size, t){
+  if (species === "dog" || species === "cat") {
+    const rate = species === "cat" ? 4 : (size === "small" ? 4 : size === "large" ? 6 : 5);
+    if (t <= 1) return 15 * t;
+    if (t <= 2) return 15 + 9 * (t - 1);
+    return 24 + rate * (t - 2);
+  }
+  if (species === "horse") {
+    const pts = [[0,0],[1,6.5],[2,13],[3,18],[4,20.5]];
+    if (t > 4) return 20.5 + 2.5 * (t - 4);
+    for (let i = 1; i < pts.length; i++) {
+      if (t <= pts[i][0]) {
+        const a = pts[i-1], b = pts[i];
+        return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+      }
+    }
+  }
+  /* cow: rough rule, very approximate */
+  if (t <= 1) return 14 * t;
+  return 14 + 4.5 * (t - 1);
+}
+
+function lifeStage(species, size, t){
+  let young, senior;
+  if (species === "dog") { young = 1; senior = size === "small" ? 10 : size === "large" ? 7 : 8; }
+  else if (species === "cat") { young = 1; senior = 11; }
+  else if (species === "horse") { young = 4; senior = 15; }
+  else { young = 2; senior = 8; }
+  if (t < young) return "صغير في السن 🌱";
+  if (t >= senior) return "مسنّ — يحتاج رعاية ومتابعة أقرب 🩺";
+  return "بالغ في مرحلة النضج 💪";
+}
+
+function updateSizeVisibility(){
+  $("size-wrap").style.display = $("species").value === "dog" ? "block" : "none";
+}
+$("species").addEventListener("change", updateSizeVisibility);
+
+$("calc-btn").addEventListener("click", () => {
+  const species = $("species").value;
+  const size = $("dog-size").value;
+  const years = parseFloat($("age-years").value);
+  const months = parseFloat($("age-months").value);
+  const box = $("result");
+  const t = (isNaN(years) ? 0 : years) + (isNaN(months) ? 0 : months) / 12;
+  if (!(t > 0) || years < 0 || months < 0) {
+    box.style.display = "block";
+    $("result-big").textContent = "⚠️";
+    $("result-sub").textContent = "من فضلك أدخل عمر الحيوان بالسنوات (والشهور إن وجدت) بأرقام صحيحة";
+    $("result-stage").textContent = "";
+    lastText = "";
+    return;
+  }
+  const h = humanAge(species, size, t);
+  const shown = Math.round(h * 10) / 10;
+  box.style.display = "block";
+  $("result-big").textContent = "≈ " + (Number.isInteger(shown) ? shown : shown.toFixed(1));
+  $("result-sub").textContent = "سنة بشرية تقريبًا — عمر " + NAMES[species] + " " +
+    (Math.round(t * 10) / 10) + " سنة يعادل هذا العمر عند الإنسان";
+  const stage = lifeStage(species, size, t);
+  $("result-stage").textContent = "مرحلة العمر: " + stage;
+  lastText = EMOJI[species] + " عمر " + NAMES[species] + " " + (Math.round(t * 10) / 10) +
+    " سنة يعادل تقريبًا " + shown + " سنة بشرية (" + stage + ")" +
+    "\n— حاسبات بيطرية";
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastText) return;
+  try {
+    await navigator.clipboard.writeText(lastText);
+    alert("تم نسخ النتيجة ✓ الصقها في واتساب أو أي مكان.");
+  } catch(e) {
+    prompt("انسخ النتيجة من هنا:", lastText);
+  }
+});
+
+/* ---------- init ---------- */
+updateSizeVisibility();
+</script>
+</body>
+</html>
