@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة تكلفة العلف والربح — هل تربح من البقرة أم تخسر؟ | حاسبات بيطرية</title>
+<meta name="description" content="حاسبة مجانية لتكلفة العلف والربح اليومي والشهري للأبقار والجاموس والأغنام والماعز: أدخل كمية العلف المركز والمالئ وأسعارهما وإنتاج اللبن أو معدل النمو، واعرف تكلفة لتر اللبن وسعر التعادل وصافي ربحك.">
+<link rel="alternate" hreflang="ar" href="https://example.com/feed.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/feed.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/feed.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐄 حاسبات بيطرية<span class="sub">Vet Calculators</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">حاسبة الحمل</a>
+      <a href="dosage.html">حاسبة الجرعات</a>
+      <a href="incubation.html">متتبع الفقاسة</a>
+      <a href="age.html">حاسبة العمر</a>
+      <a href="feed.html">حاسبة العلف</a>
+      <a href="about.html">من نحن</a>
+      <a class="lang" href="en/feed.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">حاسبة تكلفة العلف والربح</h1>
+  <p class="lead">العلف هو أكبر مصروف في أي مزرعة، فهل تعرف كم يكلفك لتر اللبن فعلًا؟ أدخل كميات العلف وأسعاره وإنتاج حيواناتك، وستحسب لك الأداة التكلفة اليومية والربح أو الخسارة وسعر التعادل الذي لا تخسر عنده.</p>
+
+  <section class="card">
+    <h2>بيانات القطيع والعلف</h2>
+    <div class="row">
+      <div>
+        <label for="species">نوع الحيوان</label>
+        <select id="species">
+          <option value="cow">🐄 أبقار</option>
+          <option value="buffalo">🐃 جاموس</option>
+          <option value="sheep">🐑 أغنام</option>
+          <option value="goat">🐐 ماعز</option>
+        </select>
+      </div>
+      <div>
+        <label for="heads">عدد الرؤوس</label>
+        <input id="heads" type="number" min="1" step="1" value="10">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="conc-kg">علف مركز (كجم / رأس / يوم)</label>
+        <input id="conc-kg" type="number" min="0" step="0.1" value="8">
+      </div>
+      <div>
+        <label for="conc-price">سعر كجم المركز (جنيه)</label>
+        <input id="conc-price" type="number" min="0" step="0.1" value="18">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="rough-kg">علف مالئ: برسيم/دريس/سيلاج (كجم / رأس / يوم)</label>
+        <input id="rough-kg" type="number" min="0" step="0.1" value="15">
+      </div>
+      <div>
+        <label for="rough-price">سعر كجم المالئ (جنيه)</label>
+        <input id="rough-price" type="number" min="0" step="0.1" value="3">
+      </div>
+    </div>
+    <label for="other-cost">مصروفات يومية أخرى للرأس (أدوية، عمالة، كهرباء… اختياري)</label>
+    <input id="other-cost" type="number" min="0" step="0.5" value="0">
+
+    <label>نوع الإنتاج</label>
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" id="mode-milk">🥛 إنتاج لبن</button>
+      <button type="button" id="mode-meat">🥩 تسمين (نمو وزن)</button>
+    </div>
+    <div class="row" id="milk-inputs">
+      <div>
+        <label for="milk-liters">إنتاج اللبن (لتر / رأس / يوم)</label>
+        <input id="milk-liters" type="number" min="0" step="0.5" value="20">
+      </div>
+      <div>
+        <label for="milk-price">سعر لتر اللبن (جنيه)</label>
+        <input id="milk-price" type="number" min="0" step="0.5" value="25">
+      </div>
+    </div>
+    <div class="row" id="meat-inputs" style="display:none">
+      <div>
+        <label for="gain-kg">معدل النمو اليومي (كجم / رأس / يوم)</label>
+        <input id="gain-kg" type="number" min="0" step="0.05" value="1.2">
+      </div>
+      <div>
+        <label for="meat-price">سعر كجم الوزن الحي (جنيه)</label>
+        <input id="meat-price" type="number" min="0" step="1" value="180">
+      </div>
+    </div>
+    <p class="hint">اختيار النوع يملأ كميات تقريبية شائعة، ويمكنك تعديل أي رقم ليناسب مزرعتك. النتيجة تتحدث فورًا أثناء الكتابة.</p>
+
+    <div class="result" id="result" style="display:block">
+      <div class="due">
+        <div class="lbl" id="profit-lbl">صافي الربح اليومي للرأس</div>
+        <div class="date" id="profit-head">—</div>
+        <div class="count" id="profit-herd">—</div>
+      </div>
+      <div id="rows" style="margin-top:14px"></div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 حفظ السيناريو</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 نسخ النتيجة</button>
+      </div>
+      <p class="hint">الأرقام تقديرية بناءً على الأسعار التي أدخلتها، وتتغير بتغير أسعار العلف واللبن واللحم من منطقة لأخرى ومن موسم لآخر.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📂 سيناريوهاتي المحفوظة</h2>
+    <div id="scenario-list"></div>
+    <p class="hint">احفظ أكثر من سيناريو (مثلًا قبل وبعد رفع سعر العلف) وقارن بينها. البيانات محفوظة على جهازك فقط، ولا تُرسل إلى أي خادم.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>كيف تُحسب تكلفة العلف والربح؟</h2>
+    <p>الحساب في جوهره بسيط، لكن قيمته أنه يجمع كل شيء في صورة واحدة. تكلفة العلف اليومية للرأس الواحد تساوي كمية العلف المركز مضروبة في سعر الكيلوجرام، زائد كمية العلف المالئ (البرسيم أو الدريس أو السيلاج) مضروبة في سعره. فإذا أضفت المصروفات اليومية الأخرى مثل الأدوية والعمالة والكهرباء مقسمة على عدد الرؤوس، حصلت على التكلفة الكاملة للرأس في اليوم. في المقابل، الإيراد اليومي هو إنتاج اللبن مضروبًا في سعر اللتر، أو معدل النمو اليومي مضروبًا في سعر كيلوجرام الوزن الحي عند التسمين. والفرق بين الإيراد والتكلفة هو صافي الربح أو الخسارة، وتضربه الحاسبة في عدد الرؤوس وفي ثلاثين يومًا لترى الصورة الشهرية كاملة.</p>
+    <p>رقمان آخران لا يقلان أهمية: «تكلفة لتر اللبن» وهي ما تنفقه من علف لإنتاج لتر واحد، و«سعر التعادل» وهو أقل سعر لبيع اللتر (أو كيلوجرام النمو) حتى لا تخسر. إذا كان سعر البيع الفعلي أعلى من سعر التعادل بفارق مريح فمشروعك سليم، أما إذا اقترب منه أو نزل عنه، فأنت تعمل تقريبًا بلا مقابل مهما بدا الإنتاج كبيرًا.</p>
+
+    <h2>كم يأكل الحيوان أصلًا؟ قاعدة المادة الجافة</h2>
+    <p>يخطئ كثيرون في تقدير كمية العلف لأن العلف المالئ الأخضر معظمه ماء؛ فالبرسيم الأخضر مثلًا مادته الجافة نحو 15–20٪ فقط، بينما الدريس والعلف المركز مادتهما الجافة فوق 85٪. القاعدة العملية الشائعة أن الحيوان يستهلك مادة جافة تعادل نحو 2.5–3٪ من وزن جسمه يوميًا عند الأبقار الحلابة، ونحو 2–2.5٪ عند حيوانات التسمين والأغنام والماعز. بقرة وزنها 500 كجم إذن تحتاج تقريبًا 12.5–15 كجم مادة جافة يوميًا، تأتي من خليط المركز والمالئ معًا. استخدم هذه القاعدة للتحقق من أرقامك: إذا كانت الكميات التي تدخلها في الحاسبة أقل بكثير من هذا الاحتياج، فإما أن الإنتاج سيتراجع قريبًا، أو أن هناك علفًا لا تحسب تكلفته.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الحيوان</th><th>مادة جافة يوميًا (تقريبًا)</th><th>علف مركز شائع</th><th>إنتاج يومي معتاد</th></tr></thead>
+        <tbody>
+          <tr><td>🐄 بقرة حلابة</td><td>12.5–15 كجم</td><td>6–10 كجم</td><td>15–30 لتر لبن</td></tr>
+          <tr><td>🐃 جاموسة حلابة</td><td>13–16 كجم</td><td>6–9 كجم</td><td>8–15 لتر لبن</td></tr>
+          <tr><td>🐑 نعجة</td><td>1.2–1.8 كجم</td><td>0.3–0.7 كجم</td><td>0.5–1.5 لتر لبن</td></tr>
+          <tr><td>🐐 معزة حلابة</td><td>1.5–2.2 كجم</td><td>0.4–0.8 كجم</td><td>1.5–3.5 لتر لبن</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>هذه نطاقات استرشادية تختلف بحسب السلالة والوزن ومرحلة الحليب أو التسمين وجودة العلف نفسه، فلا تعتبرها عليقة جاهزة، بل نقطة بداية للمراجعة مع مختص تغذية.</p>
+
+    <h2>أين يتسرب المال؟</h2>
+    <ul>
+      <li><strong>الهدر والفقد:</strong> علف يُداس بالأقدام، أو يفسد في التخزين، أو يُقدَّم بكميات أكبر مما يأكله الحيوان فيُرمى الباقي. فقد 10٪ من العلف يعني أن تكلفتك الحقيقية أعلى 10٪ مما تحسب.</li>
+      <li><strong>الإفراط في البروتين:</strong> رفع نسبة البروتين في العليقة فوق احتياج الحيوان لا يزيد اللبن أو النمو، لكنه يرفع سعر الكيلوجرام، فيأكل هامش ربحك بصمت.</li>
+      <li><strong>تقلب الأسعار:</strong> سعر العلف المركز يتحرك مع أسعار الذرة والصويا عالميًا، بينما سعر اللبن قد يثبت شهورًا. لهذا أعد الحساب كلما تغير سعر مهم، واحفظ السيناريوهات للمقارنة.</li>
+      <li><strong>حيوانات لا تنتج:</strong> بقرة جافة أو مريضة أو متأخرة الحمل تأكل كل يوم دون إيراد يقابلها. الحاسبة تحسب متوسط القطيع، فانتبه لعدد الرؤوس المنتجة فعليًا لا العدد الكلي.</li>
+      <li><strong>إهمال المصروفات الصغيرة:</strong> الأدوية والتحصينات والعمالة والوقود قد تبدو بسيطة يوميًا، لكنها على مستوى الشهر والقطيع تصنع فرقًا حقيقيًا بين الربح والخسارة.</li>
+    </ul>
+
+    <h2>نصائح لخفض التكلفة دون الإضرار بالإنتاج</h2>
+    <ul>
+      <li>اشترِ العلف المالئ في موسم وفرته وخزّنه جيدًا (سيلاج أو دريس)، فالفارق بين سعر الموسم وسعر الشحّ كبير.</li>
+      <li>قسّم القطيع بحسب الإنتاج: عالية الإنتاج تأخذ عليقة أغنى، ومنخفضة الإنتاج لا تحتاج الكمية نفسها من المركز.</li>
+      <li>راقب بقايا العلف في المعلف؛ البقايا الكثيرة تعني أنك تقدّم أكثر من اللازم أو أن جودة العلف منخفضة.</li>
+      <li>لا تخفض العلف فجأة لتوفير المال، فإنتاج اللبن يهبط بسرعة ويعود ببطء. أي تعديل يكون تدريجيًا ومدروسًا.</li>
+      <li>استثمر في صحة القطيع: طفيليات داخلية غير معالجة قد تسرق جزءًا كبيرًا من قيمة العلف الذي تدفع ثمنه.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <h3>هل النتيجة ربح صافٍ نهائي؟</h3>
+      <p>هي صافي تشغيلي يومي بناءً على ما أدخلته. لا تشمل ثمن شراء الحيوان نفسه، ولا إهلاك الحظائر والمعدات، ولا قيمة العجول المولودة أو السماد، فضع هذه البنود في حسابك السنوي الشامل.</p>
+      <h3>سعر العلف عندي بالطن أو بالجوال، كيف أدخله؟</h3>
+      <p>اقسم سعر الطن على 1000 لتحصل على سعر الكيلوجرام، أو سعر الجوال على وزنه بالكيلوجرام. مثال: طن مركز بـ 18,000 جنيه يعني 18 جنيهًا للكيلوجرام.</p>
+      <h3>إنتاج اللبن يتغير من بقرة لأخرى، ماذا أدخل؟</h3>
+      <p>أدخل متوسط إنتاج الرأس المنتجة في القطيع، وعدد الرؤوس المنتجة فقط. وإذا أردت دقة أكبر، احسب كل مجموعة إنتاج على حدة واحفظ كل حساب كسيناريو.</p>
+      <h3>هل تُحفظ بياناتي على الإنترنت؟</h3>
+      <p>لا. السيناريوهات المحفوظة تبقى في متصفح جهازك فقط (localStorage)، ولا تصل إلينا أو إلى أي طرف آخر.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer">⚠️ هذه الحاسبة أداة تقديرية للتخطيط، والأسعار والكميات تختلف بحسب المنطقة والموسم والسلالة وجودة العلف. لا تغيّر عليقة حيواناتك بناءً عليها وحدها؛ راجع طبيبًا بيطريًا أو مختص تغذية قبل أي تعديل كبير.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+    <p>أدوات حسابية تعليمية للمربين وطلاب الطب البيطري — لا تغني عن استشارة الطبيب البيطري.</p>
+    <p>© 2026 حاسبات بيطرية</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* presets: typical daily amounts per head; user can override everything */
+const PRESETS = {
+  cow:     {name:"أبقار",  heads:10, concKg:8,   roughKg:15,  milk:20,  gain:1.2},
+  buffalo: {name:"جاموس",  heads:10, concKg:8,   roughKg:18,  milk:12,  gain:1.0},
+  sheep:   {name:"أغنام",  heads:50, concKg:0.5, roughKg:1.2, milk:1,   gain:0.25},
+  goat:    {name:"ماعز",   heads:50, concKg:0.6, roughKg:1.5, milk:2.5, gain:0.15}
+};
+let mode = "milk";
+let last = null;
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let scenarios = store.get("feed_scenarios", []);
+
+function num(id){ const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+function fmt(n){
+  return n.toLocaleString("en-US", {minimumFractionDigits:0, maximumFractionDigits:2});
+}
+function money(n){ return fmt(n) + " جنيه"; }
+
+function readInputs(){
+  return {
+    species: $("species").value,
+    heads: Math.max(1, Math.round(num("heads")) || 1),
+    concKg: num("conc-kg"), concPrice: num("conc-price"),
+    roughKg: num("rough-kg"), roughPrice: num("rough-price"),
+    other: num("other-cost"),
+    mode: mode,
+    milk: num("milk-liters"), milkPrice: num("milk-price"),
+    gain: num("gain-kg"), meatPrice: num("meat-price")
+  };
+}
+
+function compute(v){
+  const feedHead = v.concKg * v.concPrice + v.roughKg * v.roughPrice;
+  const costHead = feedHead + v.other;
+  const output = v.mode === "milk" ? v.milk : v.gain;          // liters or kg gain
+  const price  = v.mode === "milk" ? v.milkPrice : v.meatPrice;
+  const revenueHead = output * price;
+  const profitHead = revenueHead - costHead;
+  return {
+    feedHead: feedHead,
+    costHead: costHead,
+    costHerd: costHead * v.heads,
+    revenueHead: revenueHead,
+    revenueHerd: revenueHead * v.heads,
+    profitHead: profitHead,
+    profitHerd: profitHead * v.heads,
+    profitMonth: profitHead * v.heads * 30,
+    feedPerUnit: output > 0 ? feedHead / output : null,       // feed cost per liter / per kg gain
+    breakEven: output > 0 ? costHead / output : null          // min selling price to not lose
+  };
+}
+
+function row(label, value, strong){
+  return '<div class="item"><div class="name" style="font-weight:' + (strong ? "800" : "600") + '">' +
+    label + '</div><div style="font-weight:800;direction:ltr">' + value + '</div></div>';
+}
+
+function render(){
+  const v = readInputs();
+  const r = compute(v);
+  last = {v: v, r: r};
+  const unit = v.mode === "milk" ? "لتر اللبن" : "كجم النمو";
+  const profit = r.profitHead >= 0;
+
+  $("profit-lbl").textContent = profit ? "صافي الربح اليومي للرأس" : "صافي الخسارة اليومية للرأس";
+  const ph = $("profit-head");
+  ph.textContent = money(Math.abs(r.profitHead));
+  ph.style.color = profit ? "var(--green)" : "var(--danger)";
+  const pherd = $("profit-herd");
+  pherd.textContent = (profit ? "ربح القطيع: " : "خسارة القطيع: ") +
+    money(Math.abs(r.profitHerd)) + " في اليوم · " + money(Math.abs(r.profitMonth)) + " في الشهر";
+  pherd.style.color = profit ? "var(--amber2)" : "var(--danger)";
+
+  $("rows").innerHTML =
+    row("تكلفة العلف للرأس / يوم", money(r.feedHead)) +
+    row("التكلفة الكاملة للرأس / يوم", money(r.costHead)) +
+    row("تكلفة القطيع (" + v.heads + " رأس) / يوم", money(r.costHerd)) +
+    row("الإيراد للرأس / يوم", money(r.revenueHead)) +
+    row("إيراد القطيع / يوم", money(r.revenueHerd)) +
+    row("تكلفة العلف لكل " + unit, r.feedPerUnit === null ? "—" : money(r.feedPerUnit)) +
+    row("سعر التعادل لكل " + unit + " (لا تخسر فوقه)", r.breakEven === null ? "—" : money(r.breakEven), true);
+}
+
+function setMode(m){
+  mode = m;
+  $("milk-inputs").style.display = m === "milk" ? "flex" : "none";
+  $("meat-inputs").style.display = m === "meat" ? "flex" : "none";
+  const on  = "background:var(--green2);color:#fff;border:none";
+  const off = "background:transparent;color:var(--text);border:1px solid var(--line)";
+  $("mode-milk").style.cssText = m === "milk" ? on : off;
+  $("mode-meat").style.cssText = m === "meat" ? on : off;
+  render();
+}
+
+function applyPreset(id){
+  const p = PRESETS[id];
+  if (!p) return;
+  $("heads").value = p.heads;
+  $("conc-kg").value = p.concKg;
+  $("rough-kg").value = p.roughKg;
+  $("milk-liters").value = p.milk;
+  $("gain-kg").value = p.gain;
+  render();
+}
+
+function summaryText(v, r){
+  const p = PRESETS[v.species];
+  const lines = [
+    "🌾 حاسبة تكلفة العلف والربح — " + (p ? p.name : v.species) + " (" + v.heads + " رأس)",
+    "تكلفة العلف للرأس: " + money(r.feedHead) + " / يوم",
+    v.mode === "milk"
+      ? "الإنتاج: " + fmt(v.milk) + " لتر × " + money(v.milkPrice) + " = " + money(r.revenueHead) + " / رأس / يوم"
+      : "النمو: " + fmt(v.gain) + " كجم × " + money(v.meatPrice) + " = " + money(r.revenueHead) + " / رأس / يوم",
+    (r.profitHead >= 0 ? "صافي الربح: " : "صافي الخسارة: ") + money(Math.abs(r.profitHead)) +
+      " / رأس / يوم · " + money(Math.abs(r.profitHerd)) + " للقطيع / يوم · " +
+      money(Math.abs(r.profitMonth)) + " / شهر"
+  ];
+  if (r.breakEven !== null) {
+    lines.push("سعر التعادل: " + money(r.breakEven) + " لكل " + (v.mode === "milk" ? "لتر لبن" : "كجم نمو"));
+  }
+  lines.push("— حاسبات بيطرية 🐄");
+  return lines.join("\n");
+}
+
+$("save-btn").addEventListener("click", () => {
+  if (!last) return;
+  const p = PRESETS[last.v.species];
+  const label = prompt("اسم السيناريو:", (p ? p.name : "") + " — " + last.v.heads + " رأس");
+  if (label === null) return;
+  scenarios.push({label: label.trim() || "سيناريو", v: last.v});
+  store.set("feed_scenarios", scenarios);
+  renderScenarios();
+  alert("تم حفظ السيناريو ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!last) return;
+  const text = summaryText(last.v, last.r);
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("تم نسخ النتيجة ✓ الصقها في واتساب أو أي مكان.");
+  } catch(e) {
+    prompt("انسخ النتيجة من هنا:", text);
+  }
+});
+
+function renderScenarios(){
+  const list = $("scenario-list");
+  if (!scenarios.length) {
+    list.innerHTML = '<div class="empty">لا توجد سيناريوهات محفوظة بعد.<br>اضبط الأرقام ثم اضغط «حفظ السيناريو» 👆</div>';
+    return;
+  }
+  list.innerHTML = "";
+  scenarios.forEach((s, i) => {
+    const r = compute(s.v);
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="actions">' +
+        '<button class="icon-btn load" type="button">تحميل</button>' +
+        '<button class="icon-btn del" type="button">حذف</button>' +
+      '</div>';
+    div.querySelector(".name").textContent = "🌾 " + s.label;
+    div.querySelector(".meta").textContent =
+      (r.profitHead >= 0 ? "ربح " : "خسارة ") + money(Math.abs(r.profitHead)) +
+      " / رأس / يوم · " + money(Math.abs(r.profitMonth)) + " / شهر للقطيع";
+    div.querySelector(".load").addEventListener("click", () => {
+      $("species").value = s.v.species;
+      $("heads").value = s.v.heads;
+      $("conc-kg").value = s.v.concKg;   $("conc-price").value = s.v.concPrice;
+      $("rough-kg").value = s.v.roughKg; $("rough-price").value = s.v.roughPrice;
+      $("other-cost").value = s.v.other;
+      $("milk-liters").value = s.v.milk; $("milk-price").value = s.v.milkPrice;
+      $("gain-kg").value = s.v.gain;     $("meat-price").value = s.v.meatPrice;
+      setMode(s.v.mode);
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+    div.querySelector(".del").addEventListener("click", () => {
+      scenarios.splice(i, 1);
+      store.set("feed_scenarios", scenarios);
+      renderScenarios();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+["heads","conc-kg","conc-price","rough-kg","rough-price","other-cost",
+ "milk-liters","milk-price","gain-kg","meat-price"].forEach(id => {
+  $(id).addEventListener("input", render);
+});
+$("species").addEventListener("change", e => applyPreset(e.target.value));
+$("mode-milk").addEventListener("click", () => setMode("milk"));
+$("mode-meat").addEventListener("click", () => setMode("meat"));
+setMode("milk");
+renderScenarios();
+</script>
+</body>
+</html>
