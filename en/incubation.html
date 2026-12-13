@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egg Incubation Tracker — Hatch Date &amp; Lockdown | Vet Calculators</title>
+<meta name="description" content="Free egg incubation tracker for chicken, duck, turkey, goose and quail eggs: hatch date, lockdown date, current day, temperature, humidity and candling guidance.">
+<link rel="alternate" hreflang="ar" href="https://example.com/incubation.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/incubation.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/incubation.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐾 Vet Calculators<span class="sub">حاسبات بيطرية</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">Gestation Calculator</a>
+      <a href="dosage.html">Dosage Calculator</a>
+      <a href="incubation.html">Incubation Tracker</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="about.html">About</a>
+      <a class="lang" href="../incubation.html">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Egg Incubation Tracker</h1>
+  <p class="lead">Set your eggs, then follow the hatch date, lockdown day, temperature and humidity targets, and candling days for chickens, ducks, turkeys, geese and quail.</p>
+
+  <section class="card">
+    <h2>Track a batch</h2>
+    <label for="species">Species</label>
+    <select id="species"></select>
+    <label for="batch-name">Batch name (optional)</label>
+    <input id="batch-name" type="text" placeholder="e.g. Spring hatch / Incubator 1">
+    <div class="row">
+      <div>
+        <label for="start-date">Date eggs were set</label>
+        <input id="start-date" type="date">
+      </div>
+      <div>
+        <label for="egg-count">Number of eggs (optional)</label>
+        <input id="egg-count" type="number" inputmode="numeric" min="1" step="1" placeholder="12">
+      </div>
+    </div>
+    <button class="primary" id="calc-btn" type="button">Calculate hatch date</button>
+
+    <div class="result" id="result">
+      <div class="due">
+        <div class="lbl">Expected hatch date</div>
+        <div class="date" id="hatch-date">—</div>
+        <div class="count" id="hatch-count">—</div>
+      </div>
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="progress-txt" id="prog-txt"></div>
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="guidance"></p>
+      <div class="miles">
+        <h3>🗓️ Incubation timeline</h3>
+        <div id="miles-list"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-save" id="save-btn" type="button">💾 Save batch</button>
+        <button class="btn-copy" id="copy-btn" type="button">📋 Copy result</button>
+      </div>
+      <p class="hint">Temperature and humidity figures are typical ranges — always follow your incubator manual, as models and breeds vary.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🥚 My batches</h2>
+    <div id="batch-list"></div>
+    <p class="hint">Sorted by hatch date. Batches are stored only on this device, in your browser.</p>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>How the incubation tracker works</h2>
+    <p>An egg already contains everything the chick needs, except warmth, moisture and time. Each species needs a fairly fixed amount of that time — about 21 days for a chicken, 28 for a duck or turkey, 30 for a goose and just 18 for quail. Enter the day you set the eggs and the tracker adds the incubation period to give the expected hatch date, counts which day you are on today, and works backwards to the lockdown date, three days before hatching, when turning stops and humidity goes up.</p>
+    <p>Those two dates organise everything else. Before lockdown, the eggs need gentle, regular turning so the embryo does not stick to the shell membranes, and moderate humidity so the egg loses moisture at the right rate. At lockdown the chick turns into hatching position, so turning must stop, humidity rises to keep the membranes soft, and the incubator should stay closed. The timeline under each result lays these steps out with real calendar dates, including candling days.</p>
+
+    <h2>Incubation settings by species</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Species</th><th>Days</th><th>Temperature</th><th>Humidity</th><th>Lockdown</th></tr></thead>
+        <tbody>
+          <tr><td>🐔 Chicken</td><td>21</td><td>37.5°C (99.5°F)</td><td>50–55%, then 65–70%</td><td>Day 18</td></tr>
+          <tr><td>🦆 Duck</td><td>28</td><td>37.5°C (99.5°F)</td><td>55–60%, then 70–75%</td><td>Day 25</td></tr>
+          <tr><td>🦃 Turkey</td><td>28</td><td>37.5°C (99.5°F)</td><td>55%, then 70%</td><td>Day 25</td></tr>
+          <tr><td>🪿 Goose</td><td>30</td><td>37.5°C (99.5°F)</td><td>55–60%, then 70–75%</td><td>Day 27</td></tr>
+          <tr><td>🐣 Quail</td><td>18</td><td>37.5°C (99.5°F)</td><td>45–55%, then 65–70%</td><td>Day 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The second humidity figure applies from lockdown to hatch. Duck and goose eggs, with their thicker shells, also benefit from brief daily cooling and a light misting of warm water during the middle part of incubation, mimicking the mother leaving the nest and returning damp — check your incubator manual for its recommended routine.</p>
+
+    <h2>Tips for a better hatch</h2>
+    <ul>
+      <li><strong>Start with good eggs.</strong> Collect clean, uncracked, normally shaped eggs and store them point-down in a cool place, ideally setting them within a week. Let cold eggs warm to room temperature before they go into the incubator, so condensation does not form on the shells.</li>
+      <li><strong>Run the incubator empty first.</strong> Let it stabilise for a day before setting, and check the temperature with a second thermometer you trust. A degree too high or low, held for three weeks, is the difference between a hatch and a disappointment.</li>
+      <li><strong>Turn faithfully, then stop on time.</strong> Automatic turners make this easy; by hand, turn at least three times a day, always an odd number so eggs do not spend every night on the same side. Stop at lockdown.</li>
+      <li><strong>Candle to learn, not to fuss.</strong> Shining a bright light through the egg around day 7 and again around day 14 (for chickens) shows veins and a growing embryo, and lets you remove clear or dead eggs before they spoil.</li>
+      <li><strong>Respect lockdown.</strong> From lockdown, keep the lid closed. Every opening dumps the warm, humid air the hatching chicks need, and membranes can dry and trap a chick mid-hatch.</li>
+      <li><strong>Do not help chicks out.</strong> Hatching can take many hours of rest between efforts. Pulling shell away early can tear blood vessels the chick still needs. Patience saves more chicks than intervention.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <h3>Do I count the day I set the eggs as day 1?</h3>
+      <p>This tracker counts the setting day as day 0, so chicken eggs set on a Monday hatch on the Monday three weeks later — day 21. Whichever convention you use, be consistent, and remember the hatch can still spread over a day either side.</p>
+      <h3>What exactly is lockdown?</h3>
+      <p>The final three days before hatching. Turning stops, humidity is raised, and the incubator stays closed so chicks can position themselves and hatch without their membranes drying out.</p>
+      <h3>Some eggs hatched and others have not. How long do I wait?</h3>
+      <p>Give late eggs a day or two beyond the expected date while keeping conditions stable, especially if the temperature ran slightly low. Candle any remaining eggs before deciding they will not hatch.</p>
+      <h3>Can I track several batches at once?</h3>
+      <p>Yes — save each batch and they are listed by hatch date, with the current day shown. The data stays in your browser on this device.</p>
+    </div>
+  </article>
+
+  <div class="disclaimer"><strong>Disclaimer:</strong> Incubation figures are typical ranges for guidance. Incubator models, egg size and breed all shift the ideal settings, so follow your incubator manual first and adjust based on your own hatch results.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>Estimates for planning and education only — always confirm with your veterinarian.</p>
+    <p>© 2026 Vet Calculators</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+
+/* days = incubation length; lockdown = days - 3;
+   hum1 = humidity until lockdown, hum2 = humidity at lockdown/hatch */
+const SPECIES = [
+  {id:"chicken", emoji:"🐔", name:"Chicken", days:21, temp:"37.5°C (99.5°F)",
+   hum1:"50–55%", hum2:"65–70%", candle:[7,14], note:""},
+  {id:"duck", emoji:"🦆", name:"Duck", days:28, temp:"37.5°C (99.5°F)",
+   hum1:"55–60%", hum2:"70–75%", candle:[7,14,21],
+   note:"Duck eggs also benefit from brief daily cooling and light misting with warm water during the middle of incubation, as your incubator manual directs."},
+  {id:"turkey", emoji:"🦃", name:"Turkey", days:28, temp:"37.5°C (99.5°F)",
+   hum1:"55%", hum2:"70%", candle:[7,14,21], note:""},
+  {id:"goose", emoji:"🪿", name:"Goose", days:30, temp:"37.5°C (99.5°F)",
+   hum1:"55–60%", hum2:"70–75%", candle:[7,14,21],
+   note:"Goose eggs also benefit from brief daily cooling and light misting with warm water during the middle of incubation, as your incubator manual directs."},
+  {id:"quail", emoji:"🐣", name:"Quail", days:18, temp:"37.5°C (99.5°F)",
+   hum1:"45–55%", hum2:"65–70%", candle:[6,12], note:""}
+];
+
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let batches = store.get("vc_incubation", []);
+let lastCalc = null;
+
+function parseDate(v){ const p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function isoDate(d){
+  const m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+function fmt(date){
+  return date.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function todayStart(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function speciesById(id){ return SPECIES.find(s => s.id === id); }
+
+function compute(species, start){
+  const hatch = new Date(start.getTime() + species.days * DAY);
+  const lockdownDay = species.days - 3;
+  const lockdown = new Date(start.getTime() + lockdownDay * DAY);
+  const elapsed = Math.round((todayStart() - start) / DAY);
+  const remaining = Math.round((hatch - todayStart()) / DAY);
+  return {hatch: hatch, lockdown: lockdown, lockdownDay: lockdownDay, elapsed: elapsed, remaining: remaining};
+}
+
+function guidance(species, r){
+  if (r.elapsed < 0) return "That start date is in the future — please check the date you entered.";
+  if (r.elapsed >= species.days) {
+    return "Hatching time. Keep the incubator closed while chicks are hatching, let them dry and fluff up before moving them to the brooder, and give late eggs a day or two. Do not help chicks out of the shell — hatching takes hours, with long rests.";
+  }
+  if (r.elapsed >= r.lockdownDay) {
+    return "Lockdown: stop turning, raise humidity to " + species.hum2 + ", keep temperature at " +
+      species.temp + " and do not open the incubator. Chicks are turning into hatching position.";
+  }
+  let text = "Today: temperature " + species.temp + ", humidity " + species.hum1 +
+    ", and keep turning the eggs regularly (or check the automatic turner) until lockdown on day " +
+    r.lockdownDay + ".";
+  if (species.candle.indexOf(r.elapsed) !== -1) {
+    text += " Today is a good candling day — check for veins and a growing embryo, and remove any clear or dead eggs.";
+  } else {
+    const next = species.candle.find(d => d > r.elapsed);
+    if (next !== undefined) text += " Next candling check: day " + next + ".";
+  }
+  if (species.note) text += " " + species.note;
+  return text;
+}
+
+function stageText(species, r){
+  if (r.elapsed < 0) return "Not started yet";
+  if (r.elapsed >= species.days) return "Hatch day — or just past it 🐣";
+  if (r.elapsed >= r.lockdownDay) return "Lockdown — hatching is close";
+  if (r.elapsed === 0) return "Eggs set today — day 0";
+  return "Incubating — lockdown on " + fmt(r.lockdown);
+}
+
+function milestones(species, start, r){
+  const list = [{day:0, text:"Eggs set — temperature and humidity stabilised"}];
+  species.candle.forEach(d => list.push({day:d, text:"Candle the eggs and remove any that are clear or have died"}));
+  list.push({day:r.lockdownDay, text:"Lockdown: stop turning, raise humidity to " + species.hum2 + ", keep the incubator closed"});
+  list.push({day:species.days, text:"Expected hatch day 🐣"});
+  return list.map(m => ({text: m.text, when: new Date(start.getTime() + m.day * DAY), day: m.day}));
+}
+
+function renderResult(species, name, start, eggs){
+  const r = compute(species, start);
+  lastCalc = {speciesId: species.id, name: name, startISO: isoDate(start), eggs: eggs, hatch: r.hatch, lockdown: r.lockdown, remaining: r.remaining};
+  $("result").style.display = "block";
+  $("hatch-date").textContent = fmt(r.hatch);
+  $("hatch-count").textContent =
+    r.remaining > 1 ? r.remaining + " days to go" :
+    r.remaining === 1 ? "1 day to go — tomorrow! 🐣" :
+    r.remaining === 0 ? "Hatching expected today! 🐣" :
+    Math.abs(r.remaining) + (Math.abs(r.remaining) === 1 ? " day" : " days") + " past the expected hatch date";
+  const pct = Math.max(0, Math.min(100, (r.elapsed / species.days) * 100));
+  $("prog-bar").style.width = pct + "%";
+  $("prog-txt").textContent = "Day " + Math.max(0, Math.min(r.elapsed, species.days)) + " of " + species.days + " (" + Math.round(pct) + "%)";
+  $("stage").textContent = stageText(species, r);
+  $("guidance").textContent = guidance(species, r);
+
+  const list = $("miles-list");
+  list.innerHTML = "";
+  let nextMarked = false;
+  milestones(species, start, r).forEach(m => {
+    const done = todayStart() >= m.when;
+    const div = document.createElement("div");
+    div.className = "mile" + (done ? " done" : (!nextMarked ? " next" : ""));
+    if (!done) nextMarked = true;
+    div.innerHTML = '<div class="dot">' + (done ? "✓" : "•") + '</div>' +
+      '<div><div></div><div class="when"></div></div>';
+    div.children[1].children[0].textContent = "Day " + m.day + " — " + m.text;
+    div.querySelector(".when").textContent = fmt(m.when);
+    list.appendChild(div);
+  });
+}
+
+$("calc-btn").addEventListener("click", () => {
+  const species = speciesById($("species").value);
+  const v = $("start-date").value;
+  if (!species || !v) { alert("Please choose a species and the date the eggs were set."); return; }
+  const eggs = parseInt($("egg-count").value, 10);
+  renderResult(species, $("batch-name").value.trim(), parseDate(v), eggs > 0 ? eggs : null);
+});
+
+$("save-btn").addEventListener("click", () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  batches.push({
+    name: lastCalc.name || (species.name + " batch"),
+    speciesId: lastCalc.speciesId,
+    startISO: lastCalc.startISO,
+    eggs: lastCalc.eggs
+  });
+  store.set("vc_incubation", batches);
+  renderBatches();
+  alert("Saved to My batches ✓");
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastCalc) return;
+  const species = speciesById(lastCalc.speciesId);
+  const text = species.emoji + " " + (lastCalc.name || (species.name + " batch")) +
+    (lastCalc.eggs ? " (" + lastCalc.eggs + " eggs)" : "") +
+    "\nEggs set: " + fmt(parseDate(lastCalc.startISO)) +
+    "\nLockdown: " + fmt(lastCalc.lockdown) +
+    "\nExpected hatch: " + fmt(lastCalc.hatch) +
+    "\n— Egg Incubation Tracker 🥚";
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Result copied ✓ Paste it into WhatsApp or anywhere else.");
+  } catch(e) {
+    prompt("Copy the result from here:", text);
+  }
+});
+
+function renderBatches(){
+  const list = $("batch-list");
+  if (!batches.length) {
+    list.innerHTML = '<div class="empty">No saved batches yet.<br>Calculate a hatch date, then tap “Save batch” 👆</div>';
+    return;
+  }
+  const rows = batches.map((b, i) => {
+    const species = speciesById(b.speciesId);
+    if (!species) return null;
+    const r = compute(species, parseDate(b.startISO));
+    return {b: b, i: i, species: species, hatch: r.hatch, elapsed: r.elapsed, remaining: r.remaining};
+  }).filter(Boolean).sort((x, y) => x.remaining - y.remaining);
+
+  list.innerHTML = "";
+  rows.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "animal";
+    const badgeCls = row.remaining < 0 ? "badge over" : row.remaining <= 3 ? "badge soon" : "badge";
+    const badgeTxt = row.remaining > 1 ? row.remaining + " days" :
+                     row.remaining === 1 ? "Tomorrow!" :
+                     row.remaining === 0 ? "Today! 🐣" :
+                     Math.abs(row.remaining) + "d over";
+    div.innerHTML =
+      '<div><div class="name"></div><div class="meta"></div></div>' +
+      '<div class="' + badgeCls + '"><small>remaining</small>' + badgeTxt + '</div>' +
+      '<button class="del" type="button">Delete</button>';
+    div.querySelector(".name").textContent = row.species.emoji + " " + row.b.name;
+    div.querySelector(".meta").textContent =
+      "Day " + Math.max(0, Math.min(row.elapsed, row.species.days)) + " of " + row.species.days +
+      (row.b.eggs ? " · " + row.b.eggs + " eggs" : "") +
+      " · Hatch: " + fmt(row.hatch);
+    div.querySelector(".del").addEventListener("click", () => {
+      batches.splice(row.i, 1);
+      store.set("vc_incubation", batches);
+      renderBatches();
+    });
+    list.appendChild(div);
+  });
+}
+
+/* ---------- init ---------- */
+SPECIES.forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.id;
+  o.textContent = s.emoji + " " + s.name + " — " + s.days + " days";
+  $("species").appendChild(o);
+});
+$("start-date").value = isoDate(todayStart());
+renderBatches();
+</script>
+</body>
+</html>
