@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة جرعات الأدوية البيطرية — حساب الجرعة بالمللي والأقراص | حاسبات بيطرية</title>
+<meta name="description" content="حاسبة جرعات بيطرية مجانية: احسب جرعة الدواء للحيوان من وزنه والجرعة mg/kg وتركيز المحلول mg/ml أو قوة القرص، مع حفظ أدويتك المتكررة وشرح المعادلة وأشهر أخطاء حساب الجرعات.">
+<link rel="alternate" hreflang="ar" href="https://example.com/dosage.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/dosage.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/dosage.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">🐄 حاسبات بيطرية<span class="sub">Vet Calculators</span></a>
+    <nav class="site-nav">
+      <a href="gestation.html">حاسبة الحمل</a>
+      <a href="dosage.html">حاسبة الجرعات</a>
+      <a href="incubation.html">متتبع الفقاسة</a>
+      <a href="age.html">حاسبة العمر</a>
+      <a href="about.html">من نحن</a>
+      <a class="lang" href="en/dosage.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">حاسبة جرعات الأدوية البيطرية</h1>
+  <p class="lead">أدخل وزن الحيوان والجرعة المطلوبة لكل كيلوجرام وتركيز الدواء، وستحسب لك الأداة الحجم بالمللي للحقن أو عدد الأقراص، مع الجرعة الكلية بالمليجرام.</p>
+
+  <div class="disclaimer">⚠️ <strong>تنبيه مهم:</strong> هذه أداة تعليمية للحساب فقط، ولا تحدد لك الدواء أو جرعته. تحقق دائمًا من الجرعة والتركيز من مصدر موثوق (نشرة الدواء أو الطبيب البيطري) قبل أي إعطاء؛ فالجرعات تختلف بين الأنواع والحالات، ولكل دواء فترة سحب (Withdrawal period) يجب احترامها قبل بيع اللبن أو اللحم.</div>
+
+  <section class="card">
+    <h2>حساب جرعة دواء</h2>
+    <label for="calc-drug">اختر دواءً محفوظًا (اختياري)</label>
+    <select id="calc-drug"><option value="">— إدخال يدوي —</option></select>
+    <div class="row">
+      <div>
+        <label for="calc-weight">وزن الحيوان (كجم)</label>
+        <input id="calc-weight" type="number" inputmode="decimal" min="0" step="any" placeholder="25">
+      </div>
+      <div>
+        <label for="calc-dose">الجرعة (mg/kg)</label>
+        <input id="calc-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="10">
+      </div>
+    </div>
+    <label for="calc-mode">طريقة الإعطاء</label>
+    <select id="calc-mode">
+      <option value="inject">حقن — تركيز المحلول (mg/ml)</option>
+      <option value="tablet">أقراص — قوة القرص (mg)</option>
+    </select>
+    <label id="calc-conc-label" for="calc-conc">تركيز المحلول (mg/ml)</label>
+    <input id="calc-conc" type="number" inputmode="decimal" min="0" step="any" placeholder="50">
+    <button class="primary" id="calc-btn" type="button">احسب الجرعة</button>
+    <div class="result" id="calc-result">
+      <div class="big" id="calc-big">—</div>
+      <div class="sub" id="calc-sub">—</div>
+      <div class="btn-row">
+        <button class="btn-copy" id="copy-btn" type="button">📋 نسخ النتيجة</button>
+      </div>
+    </div>
+    <p class="hint">المعادلة: الجرعة الكلية (mg) = الوزن × الجرعة لكل كجم، والحجم (ml) = الجرعة الكلية ÷ التركيز. تأكد دائمًا من الجرعة والتركيز من مصدر موثوق قبل الإعطاء.</p>
+  </section>
+
+  <section class="card">
+    <h2>💊 أدويتي المحفوظة</h2>
+    <div id="drug-list"></div>
+    <p class="hint">احفظ الأدوية التي تستخدمها كثيرًا بجرعتها وتركيزها، وستظهر جاهزة في الحاسبة بالأعلى. البيانات محفوظة على جهازك فقط.</p>
+  </section>
+
+  <section class="card">
+    <h2>إضافة دواء</h2>
+    <label for="drug-name">اسم الدواء</label>
+    <input id="drug-name" type="text" placeholder="مثال: Oxytetracycline LA">
+    <div class="row">
+      <div>
+        <label for="drug-dose">الجرعة (mg/kg)</label>
+        <input id="drug-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="20">
+      </div>
+      <div>
+        <label for="drug-conc">التركيز (mg/ml)</label>
+        <input id="drug-conc" type="number" inputmode="decimal" min="0" step="any" placeholder="200">
+      </div>
+    </div>
+    <button class="primary" id="drug-add-btn" type="button">حفظ الدواء</button>
+  </section>
+
+  <!-- AdSense slot -->
+  <div class="ad-slot"></div>
+
+  <article class="article">
+    <h2>كيف تُحسب جرعة الدواء للحيوان؟</h2>
+    <p>أغلب جرعات الأدوية البيطرية تُكتب بصيغة «مليجرام لكل كيلوجرام من وزن الجسم» وتُختصر mg/kg. معناها أن كل كيلوجرام من وزن الحيوان يحتاج عددًا معينًا من المليجرامات من المادة الفعالة. لذلك يمر الحساب دائمًا بخطوتين: أولًا نضرب وزن الحيوان في الجرعة لنعرف الجرعة الكلية بالمليجرام، ثم نقسم هذه الجرعة الكلية على تركيز الدواء المتاح عندنا لنعرف الحجم الذي سنسحبه بالسرنجة أو عدد الأقراص التي سنعطيها.</p>
+    <p>مثال عملي: حيوان وزنه 25 كجم، والجرعة المقررة 10 mg/kg، وتركيز زجاجة الدواء 50 mg/ml. الجرعة الكلية = 25 × 10 = 250 mg. والحجم المطلوب = 250 ÷ 50 = 5 ml. إذن نسحب 5 مللي في السرنجة. ولو كان الدواء أقراصًا قوة القرص الواحد 125 mg، لكان العدد = 250 ÷ 125 = قرصين. لاحظ أن الرقم «250» واحد في الحالتين؛ الذي يتغير هو شكل الدواء الذي نقسم عليه.</p>
+
+    <h2>الفرق بين mg وml — أشهر مصدر للخطأ</h2>
+    <p>المليجرام (mg) وحدة وزن تقيس كمية المادة الفعالة، أما المللي (ml) فوحدة حجم تقيس كمية السائل. الخلط بينهما خطأ خطير وشائع: فعبارة «أعطِ 5» لا معنى لها حتى نعرف هل هي 5 mg أم 5 ml، والفرق بينهما قد يكون عشرة أضعاف أو أكثر بحسب التركيز. لهذا تعرض الحاسبة النتيجة بالمللي أو بالأقراص، وتكتب تحتها الجرعة الكلية بالمليجرام وطريقة الحساب كاملة، حتى تراجع الأرقام بعينك قبل الإعطاء.</p>
+    <p>انتبه أيضًا لصيغ التركيز المختلفة على العبوات: قد تجد «10%» وتعني 100 mg في كل ml، أو «200 mg/ml» مباشرة، أو جرعة مكتوبة بالجرام. حوّل كل شيء إلى mg وml قبل إدخاله في الحاسبة، وتذكّر أن 1 جرام = 1000 mg، وأن 1 لتر = 1000 ml.</p>
+
+    <h2>الوزن الدقيق نصف الجرعة الصحيحة</h2>
+    <p>بما أن الجرعة تُبنى على الوزن، فأي خطأ في تقدير الوزن يتحول مباشرة إلى خطأ في الجرعة. التقدير بالنظر يخطئ كثيرًا، خصوصًا مع الحيوانات الكبيرة. الأفضل استخدام ميزان إن توفر، أو شريط قياس محيط الصدر المخصص للنوع، أو على الأقل تقدير محافظ مع مراجعة الطبيب. الجرعة الأقل من اللازم قد تجعل العلاج بلا فائدة وتساعد على مقاومة الميكروبات للمضادات الحيوية، والجرعة الزائدة قد تسمّم الحيوان، وبعض الأدوية هامش أمانها ضيق جدًا.</p>
+
+    <h2>أخطاء شائعة يجب تجنبها</h2>
+    <ul>
+      <li><strong>استخدام جرعة نوع آخر:</strong> جرعة آمنة للبقرة قد تكون سامة للقطة أو الحصان. تأكد أن الجرعة مأخوذة من مرجع يخص النوع نفسه والحالة نفسها.</li>
+      <li><strong>تجاهل تركيز الزجاجة الحالية:</strong> الدواء نفسه يُباع بتركيزات مختلفة؛ اقرأ الملصق في يدك لا من ذاكرتك.</li>
+      <li><strong>نسيان فترة السحب:</strong> بعد كثير من الأدوية لا يصح بيع اللبن أو ذبح الحيوان للحم قبل مرور أيام محددة مكتوبة على العبوة، حفاظًا على صحة الإنسان.</li>
+      <li><strong>إعطاء حجم كبير في مكان واحد:</strong> لكل موقع حقن حد أقصى للحجم؛ قسّم الجرعات الكبيرة على أكثر من موضع حسب إرشاد الطبيب.</li>
+      <li><strong>الاعتماد على الحاسبة وحدها:</strong> الحاسبة تنفّذ الحساب فقط؛ اختيار الدواء والجرعة وطريقة الإعطاء قرار بيطري.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <h3>ماذا لو خرج عدد الأقراص كسرًا مثل 1.5؟</h3>
+      <p>بعض الأقراص مصممة للتقسيم وبعضها لا، خصوصًا المغلفة أو ممتدة المفعول. راجع نشرة الدواء أو اسأل الطبيب البيطري قبل كسر أي قرص، ولا تقرّب الجرعة من عندك دون سؤال.</p>
+      <h3>هل أستطيع حفظ أدويتي في الصفحة؟</h3>
+      <p>نعم، من نموذج «إضافة دواء» بالأسفل. تُحفظ البيانات في متصفح جهازك فقط، وتظهر في قائمة الاختيار أعلى الحاسبة لتعبئة الجرعة والتركيز بضغطة واحدة، ثم تدخل الوزن فقط.</p>
+      <h3>التركيز مكتوب على العبوة بنسبة مئوية، كيف أحوّله؟</h3>
+      <p>النسبة المئوية في محاليل الحقن تعني عادة عدد الجرامات في 100 ml؛ فمحلول 10% يعني 10 جرامات في 100 ml أي 100 mg/ml، ومحلول 20% يعني 200 mg/ml. اضرب النسبة في 10 لتحصل على mg/ml.</p>
+      <h3>هل تصلح الحاسبة للدواجن والأسماك؟</h3>
+      <p>المعادلة نفسها صحيحة رياضيًا لأي وزن وجرعة، لكن أدوية الدواجن تُعطى غالبًا في ماء الشرب أو العلف بتركيزات محسوبة للقطيع كله، وهذا حساب مختلف يحتاج إرشادًا بيطريًا متخصصًا.</p>
+    </div>
+
+    <div class="disclaimer">⚠️ تذكير أخير: هذه الصفحة أداة تعليمية للحساب، وليست بديلًا عن تشخيص الطبيب البيطري أو نشرة الدواء. تحقق من الجرعة والتركيز وطريقة الإعطاء وفترة السحب من مصدر موثوق قبل أي استخدام عملي، فالجرعات تختلف بين الأنواع والأعمار والحالات الصحية.</div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="flinks">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+    <p>أدوات حسابية تعليمية للمربين وطلاب الطب البيطري — لا تغني عن استشارة الطبيب البيطري.</p>
+    <p>© 2026 حاسبات بيطرية</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } },
+  set(key, value){ try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){} }
+};
+let drugs = store.get("va_drugs", []);
+let lastText = "";
+
+/* ---------- dosage calculator ---------- */
+function refreshDrugSelect(){
+  const sel = $("calc-drug");
+  sel.innerHTML = '<option value="">— إدخال يدوي —</option>';
+  drugs.forEach((d, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = d.name;
+    sel.appendChild(o);
+  });
+}
+$("calc-drug").addEventListener("change", e => {
+  const d = drugs[e.target.value];
+  if (!d) return;
+  $("calc-dose").value = d.dose;
+  $("calc-conc").value = d.conc;
+  $("calc-mode").value = "inject";
+  updateConcLabel();
+});
+function updateConcLabel(){
+  $("calc-conc-label").textContent = $("calc-mode").value === "inject"
+    ? "تركيز المحلول (mg/ml)" : "قوة القرص الواحد (mg)";
+}
+$("calc-mode").addEventListener("change", updateConcLabel);
+
+$("calc-btn").addEventListener("click", () => {
+  const w = parseFloat($("calc-weight").value);
+  const dose = parseFloat($("calc-dose").value);
+  const conc = parseFloat($("calc-conc").value);
+  const box = $("calc-result");
+  if (!(w > 0 && dose > 0 && conc > 0)) {
+    box.style.display = "block";
+    $("calc-big").textContent = "⚠️";
+    $("calc-sub").textContent = "من فضلك أدخل الوزن والجرعة والتركيز بأرقام صحيحة أكبر من صفر";
+    lastText = "";
+    return;
+  }
+  const totalMg = w * dose;
+  const amount = totalMg / conc;
+  box.style.display = "block";
+  if ($("calc-mode").value === "inject") {
+    $("calc-big").textContent = amount.toFixed(2) + " ml";
+    $("calc-sub").textContent = totalMg.toFixed(1) + " mg total  (" + w + " kg × " + dose + " mg/kg ÷ " + conc + " mg/ml)";
+    lastText = "الجرعة: " + amount.toFixed(2) + " ml (الكلية " + totalMg.toFixed(1) + " mg لحيوان وزنه " + w + " كجم)";
+  } else {
+    $("calc-big").textContent = amount.toFixed(2) + " tablets";
+    $("calc-sub").textContent = totalMg.toFixed(1) + " mg total  (" + w + " kg × " + dose + " mg/kg ÷ " + conc + " mg/tablet)";
+    lastText = "الجرعة: " + amount.toFixed(2) + " قرص (الكلية " + totalMg.toFixed(1) + " mg لحيوان وزنه " + w + " كجم)";
+  }
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  if (!lastText) return;
+  const text = lastText + "\n— حاسبات بيطرية 💉 (تحقق من الجرعة من مصدر موثوق قبل الإعطاء)";
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("تم نسخ النتيجة ✓");
+  } catch(e) {
+    prompt("انسخ النتيجة من هنا:", text);
+  }
+});
+
+/* ---------- saved drugs ---------- */
+function renderDrugs(){
+  const list = $("drug-list");
+  if (!drugs.length) {
+    list.innerHTML = '<div class="empty">لا توجد أدوية محفوظة بعد.<br>أضف أول دواء من النموذج بالأسفل 👇</div>';
+  } else {
+    list.innerHTML = "";
+    drugs.forEach((d, i) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = '<div><div class="name"></div><div class="meta"></div></div>' +
+        '<div class="actions"><button class="icon-btn" type="button">استخدام</button>' +
+        '<button class="icon-btn del" type="button">حذف</button></div>';
+      div.querySelector(".name").textContent = d.name;
+      div.querySelector(".meta").textContent = d.dose + " mg/kg · " + d.conc + " mg/ml";
+      div.querySelector(".actions").children[0].addEventListener("click", () => {
+        $("calc-drug").value = i;
+        $("calc-drug").dispatchEvent(new Event("change"));
+        $("calc-weight").focus();
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+      div.querySelector(".del").addEventListener("click", () => {
+        drugs.splice(i, 1);
+        store.set("va_drugs", drugs);
+        renderDrugs();
+      });
+      list.appendChild(div);
+    });
+  }
+  refreshDrugSelect();
+}
+$("drug-add-btn").addEventListener("click", () => {
+  const name = $("drug-name").value.trim();
+  const dose = parseFloat($("drug-dose").value);
+  const conc = parseFloat($("drug-conc").value);
+  if (!name || !(dose > 0) || !(conc > 0)) { alert("من فضلك أدخل اسم الدواء والجرعة والتركيز بشكل صحيح."); return; }
+  drugs.push({name: name, dose: dose, conc: conc});
+  store.set("va_drugs", drugs);
+  $("drug-name").value = $("drug-dose").value = $("drug-conc").value = "";
+  renderDrugs();
+  alert("تم حفظ الدواء ✓");
+});
+
+/* ---------- init ---------- */
+renderDrugs();
+updateConcLabel();
+</script>
+</body>
+</html>
